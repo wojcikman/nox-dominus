@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nox Dominus</title>
-<meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs. Night-time look with a moonlit citadel. Also called a guild roster or gear tracker.">
-<meta name="description" content="Scheduled events and guild members, with the Tier 0 gear each one still needs.">
+<meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, who still needs which drop in each Tier 0 dungeon, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs. Night-time look with a moonlit citadel. Also called a guild roster or gear tracker.">
+<meta name="description" content="Scheduled events, who needs what in each Tier 0 dungeon, and guild members with the gear they still need.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1230'/%3E%3Cpath d='M21 5a11 11 0 1 0 6 17A12 12 0 0 1 21 5z' fill='%23f1e8d2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
@@ -43,6 +43,10 @@ header>.keep{inset:0 max(0px,9vw - 32px) 0 auto;width:auto;aspect-ratio:420/670}
 .folk b{color:var(--bone);font-size:18px;overflow-wrap:anywhere}.folk small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
 .bar{height:6px;border-radius:3px;background:#3d2f60;margin-top:5px}.bar i{display:block;height:100%;border-radius:3px;background:var(--mint)}
 .folk ul{list-style:none;margin:0;padding:0 0 14px}.folk li{padding:5px 0;line-height:1.35}
+.runs{columns:auto}.runs summary{grid-template-columns:minmax(0,1fr) 14px}.runs summary b{font-size:20px}
+.runs ul{columns:3 300px;column-gap:32px}.runs li{break-inside:avoid;padding:0 0 16px}
+.runs h3{font-size:17px;line-height:1.3;margin:0;color:var(--bone)}
+.runs li div{margin-top:3px;overflow-wrap:anywhere}.runs i{font-style:normal;color:#a797c4}
 .folk p{color:var(--soft);padding-bottom:14px;margin:0;font-size:16px}
 footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(5vw,16px)}footer p{margin:0 auto;max-width:1180px}
 @media(max-width:560px){.ev li{grid-template-columns:minmax(0,1fr)}}
@@ -67,6 +71,9 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(
 <h2>Scheduled events</h2>
 <p id="evnote">Loading events…</p>
 <ul class="ev" id="ev"></ul>
+<h2 style="margin-top:48px">Who needs what</h2>
+<p id="runnote">Loading dungeons…</p>
+<div class="folk runs" id="runs"></div>
 <h2 style="margin-top:48px" id="who">Guild members</h2>
 <p id="folknote">Loading guild members…</p>
 <div class="find" id="find" hidden><label>Find a character<input id="q" type="search" autocomplete="off"></label><label>Class<select id="cls"><option value="">All classes</option></select></label></div>
@@ -77,70 +84,71 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(
 <footer><p>Drop data from <a href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead</a>. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
 <script>
 {
-const S={"Druid": [["Head", "Wildheart Cowl", "Darkmaster Gandling", "Scholomance", 16720],
-["Shoulders", "Wildheart Spaulders", "Gizrul the Slavener", "Lower Blackrock Spire", 16718],
-["Chest", "Wildheart Vest", "General Drakkisath", "Upper Blackrock Spire", 16706],
-["Wrists", "Wildheart Bracers", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides)", 16714],
-["Hands", "Wildheart Gloves", "The Unforgiven", "Stratholme (Live)", 16717],
-["Waist", "Wildheart Belt", "Any trash mob (BoE)", "Scholomance, Blackrock Spire (Lower and Upper)", 16716],
-["Legs", "Wildheart Kilt", "Baron Rivendare", "Stratholme (Undead)", 16719],
-["Feet", "Wildheart Boots", "Mother Smolderweb", "Lower Blackrock Spire", 16715]], "Hunter": [["Head", "Beaststalker's Cap", "Darkmaster Gandling", "Scholomance", 16677],
-["Shoulders", "Beaststalker's Mantle", "Overlord Wyrmthalak", "Lower Blackrock Spire", 16679],
-["Chest", "Beaststalker's Tunic", "General Drakkisath", "Upper Blackrock Spire", 16674],
-["Wrists", "Beaststalker's Bindings", "Any trash mob (BoE)", "Stratholme (both sides), Blackrock Spire (Lower and Upper)", 16681],
-["Hands", "Beaststalker's Gloves", "War Master Voone", "Lower Blackrock Spire", 16676],
-["Waist", "Beaststalker's Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16680],
-["Legs", "Beaststalker's Pants", "Baron Rivendare", "Stratholme (Undead)", 16678],
-["Feet", "Beaststalker's Boots", "Nerub'enkan", "Stratholme (Undead)", 16675]], "Mage": [["Head", "Magister's Crown", "Darkmaster Gandling", "Scholomance", 16686],
-["Shoulders", "Magister's Mantle", "Ras Frostwhisper", "Scholomance", 16689],
-["Chest", "Magister's Robes", "General Drakkisath", "Upper Blackrock Spire", 16688],
-["Wrists", "Magister's Bindings", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16683],
-["Hands", "Magister's Gloves", "Doctor Theolen Krastinov", "Scholomance", 16684],
-["Waist", "Magister's Belt", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides), Blackrock Spire (Lower and Upper)", 16685],
-["Legs", "Magister's Leggings", "Baron Rivendare", "Stratholme (Undead)", 16687],
-["Feet", "Magister's Boots", "Hearthsinger Forresten", "Stratholme (Live)", 16682]], "Paladin": [["Head", "Lightforge Helm", "Darkmaster Gandling", "Scholomance", 16727],
-["Shoulders", "Lightforge Spaulders", "The Beast", "Upper Blackrock Spire", 16729],
-["Chest", "Lightforge Breastplate", "General Drakkisath", "Upper Blackrock Spire", 16726],
-["Wrists", "Lightforge Bracers", "Any trash mob (BoE)", "Scholomance", 16722],
-["Hands", "Lightforge Gauntlets", "Timmy the Cruel", "Stratholme (Live)", 16724],
-["Waist", "Lightforge Belt", "Any trash mob (BoE)", "Stratholme (both sides)", 16723],
-["Legs", "Lightforge Legplates", "Baron Rivendare", "Stratholme (Undead)", 16728],
-["Feet", "Lightforge Boots", "Balnazzar", "Stratholme (Live)", 16725]], "Priest": [["Head", "Devout Crown", "Darkmaster Gandling", "Scholomance", 16693],
-["Shoulders", "Devout Mantle", "Solakar Flamewreath", "Upper Blackrock Spire", 16695],
-["Chest", "Devout Robe", "General Drakkisath", "Upper Blackrock Spire", 16690],
-["Wrists", "Devout Bracers", "Any trash mob (BoE)", "Stratholme (Live)", 16697],
-["Hands", "Devout Gloves", "Archivist Galford", "Stratholme (Live)", 16692],
-["Waist", "Devout Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16696],
-["Legs", "Devout Skirt", "Baron Rivendare", "Stratholme (Undead)", 16694],
-["Feet", "Devout Sandals", "Maleki the Pallid", "Stratholme (Undead)", 16691]], "Rogue": [["Head", "Shadowcraft Cap", "Darkmaster Gandling", "Scholomance", 16707],
-["Shoulders", "Shadowcraft Spaulders", "Cannon Master Willey", "Stratholme (Live)", 16708],
-["Chest", "Shadowcraft Tunic", "General Drakkisath", "Upper Blackrock Spire", 16721],
-["Wrists", "Shadowcraft Bracers", "Any trash mob (BoE)", "Scholomance", 16710],
-["Hands", "Shadowcraft Gloves", "Shadow Hunter Vosh'gajin", "Lower Blackrock Spire", 16712],
-["Waist", "Shadowcraft Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16713],
-["Legs", "Shadowcraft Pants", "Baron Rivendare", "Stratholme (Undead)", 16709],
-["Feet", "Shadowcraft Boots", "Rattlegore", "Scholomance", 16711]], "Shaman": [["Head", "Coif of Elements", "Darkmaster Gandling", "Scholomance", 16667],
-["Shoulders", "Pauldrons of Elements", "Gyth", "Upper Blackrock Spire", 16669],
-["Chest", "Vest of Elements", "General Drakkisath", "Upper Blackrock Spire", 16666],
-["Wrists", "Bindings of Elements", "Any trash mob (BoE)", "Stratholme (both sides)", 16671],
-["Hands", "Gauntlets of Elements", "Pyroguard Emberseer", "Upper Blackrock Spire", 16672],
-["Waist", "Cord of Elements", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16673],
-["Legs", "Kilt of Elements", "Baron Rivendare", "Stratholme (Undead)", 16668],
-["Feet", "Boots of Elements", "Highlord Omokk", "Lower Blackrock Spire", 16670]], "Warlock": [["Head", "Dreadmist Mask", "Darkmaster Gandling", "Scholomance", 16698],
-["Shoulders", "Dreadmist Mantle", "Jandice Barov", "Scholomance", 16701],
-["Chest", "Dreadmist Robe", "General Drakkisath", "Upper Blackrock Spire", 16700],
-["Wrists", "Dreadmist Bracers", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16703],
-["Hands", "Dreadmist Wraps", "Any trash mob (BoE)", "Scholomance", 16705],
-["Waist", "Dreadmist Belt", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides)", 16702],
-["Legs", "Dreadmist Leggings", "Baron Rivendare", "Stratholme (Undead)", 16699],
-["Feet", "Dreadmist Sandals", "Baroness Anastari", "Stratholme (Undead)", 16704]], "Warrior": [["Head", "Helm of Valor", "Darkmaster Gandling", "Scholomance", 16731],
-["Shoulders", "Spaulders of Valor", "Warchief Rend Blackhand", "Upper Blackrock Spire", 16733],
-["Chest", "Breastplate of Valor", "General Drakkisath", "Upper Blackrock Spire", 16730],
-["Wrists", "Bracers of Valor", "Any trash mob (BoE)", "Lower Blackrock Spire", 16735],
-["Hands", "Gauntlets of Valor", "Ramstein the Gorger", "Stratholme (Undead)", 16737],
-["Waist", "Belt of Valor", "Any trash mob (BoE)", "Lower Blackrock Spire, Stratholme (both sides)", 16736],
-["Legs", "Legplates of Valor", "Baron Rivendare", "Stratholme (Undead)", 16732],
-["Feet", "Boots of Valor", "Kirtonos the Herald", "Scholomance", 16734]]};
+const S={"Druid": [["Head", "Wildheart Cowl", "Darkmaster Gandling", "Scholomance", 16720, ["Scholomance"]],
+["Shoulders", "Wildheart Spaulders", "Gizrul the Slavener", "Lower Blackrock Spire", 16718, ["Lower Blackrock Spire"]],
+["Chest", "Wildheart Vest", "General Drakkisath", "Upper Blackrock Spire", 16706, ["Upper Blackrock Spire"]],
+["Wrists", "Wildheart Bracers", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides)", 16714, ["Scholomance", "Stratholme (Live)", "Stratholme (Undead)"]],
+["Hands", "Wildheart Gloves", "The Unforgiven", "Stratholme (Live)", 16717, ["Stratholme (Live)"]],
+["Waist", "Wildheart Belt", "Any trash mob (BoE)", "Scholomance, Blackrock Spire (Lower and Upper)", 16716, ["Scholomance", "Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Legs", "Wildheart Kilt", "Baron Rivendare", "Stratholme (Undead)", 16719, ["Stratholme (Undead)"]],
+["Feet", "Wildheart Boots", "Mother Smolderweb", "Lower Blackrock Spire", 16715, ["Lower Blackrock Spire"]]], "Hunter": [["Head", "Beaststalker's Cap", "Darkmaster Gandling", "Scholomance", 16677, ["Scholomance"]],
+["Shoulders", "Beaststalker's Mantle", "Overlord Wyrmthalak", "Lower Blackrock Spire", 16679, ["Lower Blackrock Spire"]],
+["Chest", "Beaststalker's Tunic", "General Drakkisath", "Upper Blackrock Spire", 16674, ["Upper Blackrock Spire"]],
+["Wrists", "Beaststalker's Bindings", "Any trash mob (BoE)", "Stratholme (both sides), Blackrock Spire (Lower and Upper)", 16681, ["Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Hands", "Beaststalker's Gloves", "War Master Voone", "Lower Blackrock Spire", 16676, ["Lower Blackrock Spire"]],
+["Waist", "Beaststalker's Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16680, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Legs", "Beaststalker's Pants", "Baron Rivendare", "Stratholme (Undead)", 16678, ["Stratholme (Undead)"]],
+["Feet", "Beaststalker's Boots", "Nerub'enkan", "Stratholme (Undead)", 16675, ["Stratholme (Undead)"]]], "Mage": [["Head", "Magister's Crown", "Darkmaster Gandling", "Scholomance", 16686, ["Scholomance"]],
+["Shoulders", "Magister's Mantle", "Ras Frostwhisper", "Scholomance", 16689, ["Scholomance"]],
+["Chest", "Magister's Robes", "General Drakkisath", "Upper Blackrock Spire", 16688, ["Upper Blackrock Spire"]],
+["Wrists", "Magister's Bindings", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16683, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Hands", "Magister's Gloves", "Doctor Theolen Krastinov", "Scholomance", 16684, ["Scholomance"]],
+["Waist", "Magister's Belt", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides), Blackrock Spire (Lower and Upper)", 16685, ["Scholomance", "Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Legs", "Magister's Leggings", "Baron Rivendare", "Stratholme (Undead)", 16687, ["Stratholme (Undead)"]],
+["Feet", "Magister's Boots", "Hearthsinger Forresten", "Stratholme (Live)", 16682, ["Stratholme (Live)"]]], "Paladin": [["Head", "Lightforge Helm", "Darkmaster Gandling", "Scholomance", 16727, ["Scholomance"]],
+["Shoulders", "Lightforge Spaulders", "The Beast", "Upper Blackrock Spire", 16729, ["Upper Blackrock Spire"]],
+["Chest", "Lightforge Breastplate", "General Drakkisath", "Upper Blackrock Spire", 16726, ["Upper Blackrock Spire"]],
+["Wrists", "Lightforge Bracers", "Any trash mob (BoE)", "Scholomance", 16722, ["Scholomance"]],
+["Hands", "Lightforge Gauntlets", "Timmy the Cruel", "Stratholme (Live)", 16724, ["Stratholme (Live)"]],
+["Waist", "Lightforge Belt", "Any trash mob (BoE)", "Stratholme (both sides)", 16723, ["Stratholme (Live)", "Stratholme (Undead)"]],
+["Legs", "Lightforge Legplates", "Baron Rivendare", "Stratholme (Undead)", 16728, ["Stratholme (Undead)"]],
+["Feet", "Lightforge Boots", "Balnazzar", "Stratholme (Live)", 16725, ["Stratholme (Live)"]]], "Priest": [["Head", "Devout Crown", "Darkmaster Gandling", "Scholomance", 16693, ["Scholomance"]],
+["Shoulders", "Devout Mantle", "Solakar Flamewreath", "Upper Blackrock Spire", 16695, ["Upper Blackrock Spire"]],
+["Chest", "Devout Robe", "General Drakkisath", "Upper Blackrock Spire", 16690, ["Upper Blackrock Spire"]],
+["Wrists", "Devout Bracers", "Any trash mob (BoE)", "Stratholme (Live)", 16697, ["Stratholme (Live)"]],
+["Hands", "Devout Gloves", "Archivist Galford", "Stratholme (Live)", 16692, ["Stratholme (Live)"]],
+["Waist", "Devout Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16696, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Legs", "Devout Skirt", "Baron Rivendare", "Stratholme (Undead)", 16694, ["Stratholme (Undead)"]],
+["Feet", "Devout Sandals", "Maleki the Pallid", "Stratholme (Undead)", 16691, ["Stratholme (Undead)"]]], "Rogue": [["Head", "Shadowcraft Cap", "Darkmaster Gandling", "Scholomance", 16707, ["Scholomance"]],
+["Shoulders", "Shadowcraft Spaulders", "Cannon Master Willey", "Stratholme (Live)", 16708, ["Stratholme (Live)"]],
+["Chest", "Shadowcraft Tunic", "General Drakkisath", "Upper Blackrock Spire", 16721, ["Upper Blackrock Spire"]],
+["Wrists", "Shadowcraft Bracers", "Any trash mob (BoE)", "Scholomance", 16710, ["Scholomance"]],
+["Hands", "Shadowcraft Gloves", "Shadow Hunter Vosh'gajin", "Lower Blackrock Spire", 16712, ["Lower Blackrock Spire"]],
+["Waist", "Shadowcraft Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16713, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Legs", "Shadowcraft Pants", "Baron Rivendare", "Stratholme (Undead)", 16709, ["Stratholme (Undead)"]],
+["Feet", "Shadowcraft Boots", "Rattlegore", "Scholomance", 16711, ["Scholomance"]]], "Shaman": [["Head", "Coif of Elements", "Darkmaster Gandling", "Scholomance", 16667, ["Scholomance"]],
+["Shoulders", "Pauldrons of Elements", "Gyth", "Upper Blackrock Spire", 16669, ["Upper Blackrock Spire"]],
+["Chest", "Vest of Elements", "General Drakkisath", "Upper Blackrock Spire", 16666, ["Upper Blackrock Spire"]],
+["Wrists", "Bindings of Elements", "Any trash mob (BoE)", "Stratholme (both sides)", 16671, ["Stratholme (Live)", "Stratholme (Undead)"]],
+["Hands", "Gauntlets of Elements", "Pyroguard Emberseer", "Upper Blackrock Spire", 16672, ["Upper Blackrock Spire"]],
+["Waist", "Cord of Elements", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16673, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Legs", "Kilt of Elements", "Baron Rivendare", "Stratholme (Undead)", 16668, ["Stratholme (Undead)"]],
+["Feet", "Boots of Elements", "Highlord Omokk", "Lower Blackrock Spire", 16670, ["Lower Blackrock Spire"]]], "Warlock": [["Head", "Dreadmist Mask", "Darkmaster Gandling", "Scholomance", 16698, ["Scholomance"]],
+["Shoulders", "Dreadmist Mantle", "Jandice Barov", "Scholomance", 16701, ["Scholomance"]],
+["Chest", "Dreadmist Robe", "General Drakkisath", "Upper Blackrock Spire", 16700, ["Upper Blackrock Spire"]],
+["Wrists", "Dreadmist Bracers", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16703, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
+["Hands", "Dreadmist Wraps", "Any trash mob (BoE)", "Scholomance", 16705, ["Scholomance"]],
+["Waist", "Dreadmist Belt", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides)", 16702, ["Scholomance", "Stratholme (Live)", "Stratholme (Undead)"]],
+["Legs", "Dreadmist Leggings", "Baron Rivendare", "Stratholme (Undead)", 16699, ["Stratholme (Undead)"]],
+["Feet", "Dreadmist Sandals", "Baroness Anastari", "Stratholme (Undead)", 16704, ["Stratholme (Undead)"]]], "Warrior": [["Head", "Helm of Valor", "Darkmaster Gandling", "Scholomance", 16731, ["Scholomance"]],
+["Shoulders", "Spaulders of Valor", "Warchief Rend Blackhand", "Upper Blackrock Spire", 16733, ["Upper Blackrock Spire"]],
+["Chest", "Breastplate of Valor", "General Drakkisath", "Upper Blackrock Spire", 16730, ["Upper Blackrock Spire"]],
+["Wrists", "Bracers of Valor", "Any trash mob (BoE)", "Lower Blackrock Spire", 16735, ["Lower Blackrock Spire"]],
+["Hands", "Gauntlets of Valor", "Ramstein the Gorger", "Stratholme (Undead)", 16737, ["Stratholme (Undead)"]],
+["Waist", "Belt of Valor", "Any trash mob (BoE)", "Lower Blackrock Spire, Stratholme (both sides)", 16736, ["Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire"]],
+["Legs", "Legplates of Valor", "Baron Rivendare", "Stratholme (Undead)", 16732, ["Stratholme (Undead)"]],
+["Feet", "Boots of Valor", "Kirtonos the Herald", "Scholomance", 16734, ["Scholomance"]]]};
+const DUNGEONS=["Scholomance", "Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"],TRASH='Any trash mob (BoE)';
 const $=i=>document.getElementById(i),W='https://www.wowhead.com/forever/item=';
 // The bot's public address on Railway. It answers with one guild's characters and events.
 const API='https://nd-tier-tracker-production.up.railway.app';
@@ -169,7 +177,39 @@ const member=c=>{
   }
   return d;
 };
+const dungeon=({name,boss,trash,sources},i)=>{
+  const d=el('details'),s=el('summary'),n=el('div');
+  n.append(el('b',name),el('small',`${boss} boss ${boss===1?'drop':'drops'} needed, ${trash} from trash`));
+  s.append(n);d.append(s);d.open=i===0;
+  const ul=el('ul');
+  for(const [source,items] of sources){
+    const li=el('li');li.append(el('h3',source));
+    for(const {item,id,who} of items.values()){
+      const row=el('div'),a=el('a',item);a.href=W+id;row.append(a,': ');
+      who.forEach((c,k)=>row.append(k?', ':'',el(unknown(c)?'i':'span',c.name)));
+      li.append(row);
+    }
+    ul.append(li);
+  }
+  d.append(sources.length?ul:el('p','Nobody needs anything here.'));
+  return d;
+};
+// Same order as "Run next" in Discord: most boss drops needed first, then trash drops.
+const needs=all=>DUNGEONS.map(name=>{
+  const sources=new Map();let boss=0,trash=0;
+  for(const c of all)for(const [slot,item,source,,id,places] of S[c.cls]){
+    if(!c.missing.includes(slot)||!places.includes(name))continue;
+    source===TRASH?trash++:boss++;
+    if(!sources.has(source))sources.set(source,new Map());
+    const items=sources.get(source);
+    if(!items.has(id))items.set(id,{item,id,who:[]});
+    items.get(id).who.push(c);
+  }
+  const size=([,items])=>[...items.values()].reduce((n,x)=>n+x.who.length,0);
+  return {name,boss,trash,sources:[...sources].sort((a,b)=>(a[0]===TRASH)-(b[0]===TRASH)||size(b)-size(a))};
+}).sort((a,b)=>b.boss-a.boss||b.trash-a.trash);
 const fail=()=>{
+  $('runnote').textContent="This list can't be loaded right now.";
   $('evnote').textContent="Events can't be loaded right now. Check #signups in Discord.";
   $('folknote').textContent="The roster can't be loaded right now. Try again in a few minutes.";
 };
@@ -182,6 +222,8 @@ const load=async()=>{
   $('ev').replaceChildren(...events.map(event));
   // Characters with known gear first, then by name.
   const all=characters.filter(c=>S[c.cls]).sort((a,b)=>unknown(a)-unknown(b)||a.name.localeCompare(b.name));
+  $('runs').replaceChildren(...(all.length?needs(all).map(dungeon):[]));
+  $('runnote').textContent=!all.length?'No characters yet.':'Tier 0 dungeons, with the most needed boss drops first.'+(all.some(unknown)?" Names in gray haven't been claimed in Discord, so their gear isn't known and they may already have the piece.":'');
   $('cls').append(...Object.keys(S).map(c=>el('option',c)));
   const draw=()=>{
     const q=$('q').value.trim().toLowerCase(),c=$('cls').value;
