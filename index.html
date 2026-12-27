@@ -3,56 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nox Dominus Tracker</title>
-<meta name="claude:search" content="Info page for a Discord bot that helps World of Warcraft: Forever guilds track Tier 0 gear and run sign-ups. Visitors see one guild's scheduled events and members with the gear each needs, try a sample event post, look up where each class's Tier 0 pieces drop, and read how to add and use the bot. Night-time look with a moonlit citadel. Also called a bot landing page or guild tool homepage.">
-<meta name="description" content="A Discord bot for World of Warcraft: Forever guilds. It tracks who needs which Tier 0 pieces, suggests what to run, and handles sign-ups.">
+<title>Nox Dominus</title>
+<meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs. Night-time look with a moonlit citadel. Also called a guild roster or gear tracker.">
+<meta name="description" content="Scheduled events and guild members, with the Tier 0 gear each one still needs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1230'/%3E%3Cpath d='M21 5a11 11 0 1 0 6 17A12 12 0 0 1 21 5z' fill='%23f1e8d2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#1b1230;--deep:#120b22;--plum:#4a2a86;--bone:#f1e8d2;--ink:#efe9f7;--soft:#c3b6da;--mint:#86e6c8;--line:#46376a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px;scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
 .in{max-width:1180px;margin:auto}
 h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--bone);text-wrap:balance}
 h1{font-size:clamp(46px,6vw,68px)}h2{font-size:clamp(34px,4vw,46px);margin-bottom:12px}
-h3{font-size:20px;line-height:1.25;margin:0 0 4px;color:var(--bone)}
 p{margin:0 0 14px;max-width:66ch}
 a{color:var(--mint);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
-code{background:#0004;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em;white-space:nowrap}
-button{font:inherit;color:inherit;cursor:pointer}
-nav{position:relative;display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px max(5vw,16px)}
-nav a{color:var(--bone);text-decoration:none;padding:10px 0;font-weight:500}nav a:hover{text-decoration:underline}
-header{position:relative;background:linear-gradient(#150d29,#3a2068 78%,#56347f);overflow:hidden}
+header{position:relative;background:linear-gradient(#150d29,#3a2068);overflow:hidden;height:clamp(260px,30vw,380px);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header h1{position:relative;max-width:1180px;margin:auto}
 header>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center;padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(56px,8vw,110px)}
-.hero p{font-size:20px;max-width:34ch}
-.hero h1{margin-bottom:16px;max-width:6.2em}
-.go{display:inline-block;background:var(--mint);color:#0d2a22;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;margin-top:6px}
-.go:hover{background:#a7f1da}
-.post{background:#2b2d31;color:#dbdee1;border-radius:10px;padding:16px;box-shadow:0 18px 0 -6px #0b061688;font:15px/1.45 "Alegreya Sans",system-ui,sans-serif}
-.post .em{border-left:4px solid #6a3fb5;background:#232428;border-radius:4px;padding:12px 14px}
-.post b{color:#fff}.post .t{font-size:18px;font-weight:700;color:#8fb8ff}
-.post .cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:10px 0}
-.post .cls b,.post .cls span{display:block}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btns span,.btns button{background:#404249;border:0;border-radius:6px;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;color:#fff;font-weight:500}
-.btns span{opacity:.62}.btns button{background:#23804a}.btns button:hover{background:#2b995a}
-.cap{font-size:14px;color:var(--soft);margin:12px 0 0}.hero .cap{font-size:14px;max-width:none;color:#e0d6f0}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.pick button{background:none;border:1px solid #9d83cf;border-radius:22px;min-height:44px;padding:0 18px;color:var(--bone)}
-.pick button:hover{background:#ffffff1a}.pick [aria-pressed=true]{background:var(--bone);color:#2a1750;border-color:var(--bone);font-weight:700}
-#drops{background:var(--plum)}#drops p,#drops .cap{color:#e4daf5}
-.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
-.set div{border-top:1px solid #8d70c4;padding:14px 0 18px}
-.set a{display:block;color:var(--bone);font-weight:700;font-size:19px;line-height:1.25;margin:2px 0 4px}
-.set small,.set span{font-size:15px;color:#e4daf5;display:block;line-height:1.4}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:26px}
-.two p,.steps p{margin:0;color:var(--soft)}
-#events{background:var(--deep)}
+header>.keep{inset:0 max(0px,9vw - 32px) 0 auto;width:auto;aspect-ratio:420/670}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--bone)}
 #guild{background:var(--night);padding-top:clamp(28px,4vw,48px)}
 #guild h2{font-size:clamp(32px,3.6vw,42px)}
 .ev{list-style:none;margin:18px 0 0;padding:0}
@@ -72,51 +44,23 @@ header>svg{position:absolute;inset:0;width:100%;height:100%}
 .bar{height:6px;border-radius:3px;background:#3d2f60;margin-top:5px}.bar i{display:block;height:100%;border-radius:3px;background:var(--mint)}
 .folk ul{list-style:none;margin:0;padding:0 0 14px}.folk li{padding:5px 0;line-height:1.35}
 .folk p{color:var(--soft);padding-bottom:14px;margin:0;font-size:16px}
-.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.steps li{position:relative;border-top:3px solid var(--plum);padding-top:20px}
-.steps li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--bone);box-shadow:inset -5px 0 0 #cdbf9d}
-#add{background:var(--bone);color:#2a1d42}#add h2,#add h3{color:#2a1750}
-#add a{color:#4a2a86}#add code{background:#fff8;border-color:#c9b993}
-#add ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:s;max-width:820px}
-#add li{counter-increment:s;padding:16px 0 16px 58px;position:relative;border-top:1px solid #d3c5a2}
-#add li::before{content:counter(s);position:absolute;left:0;top:13px;width:38px;height:38px;border-radius:50%;background:var(--plum);color:var(--bone);font-weight:700;display:grid;place-items:center}
-#add li p{margin:0}
-dl{margin:22px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
-dt,dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}
-.fix{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.fix dt{font-weight:700;color:var(--bone)}dd{color:var(--soft)}
-.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(5vw,16px)}footer p{margin:0 auto;max-width:1180px}
-@media(max-width:900px){.hero,.help{grid-template-columns:minmax(0,1fr)}.set,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.post{max-width:520px}header{background:linear-gradient(#150d29,#3a2068 380px,#1b1230 380px)}header>svg{top:84px;height:340px}.hero{padding-top:350px}}
-@media(max-width:560px){.hero h1{max-width:none}.two,.steps,.fix,.ev li{grid-template-columns:minmax(0,1fr)}.set{gap:0 18px}.set a{font-size:17px}.fix dd{border:0;padding-top:0}nav{gap:0 18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:560px){.ev li{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<svg viewBox="0 0 1400 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<div class="stars" aria-hidden="true"><i style="left:6%;top:14%"></i><i style="left:19%;top:9%"></i><i style="left:33%;top:17%"></i><i style="left:46%;top:8%"></i><i style="left:57%;top:24%"></i><i style="left:94%;top:12%"></i><i style="left:98%;top:30%"></i><i style="left:3%;top:38%"></i><i style="left:41%;top:33%"></i></div>
+<svg viewBox="0 0 1400 760" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/></svg>
+<svg class="keep" viewBox="460 90 420 670" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#fbf5e2"/><stop offset="1" stop-color="#dccfae"/></linearGradient></defs>
-<g fill="#f1e8d2"><circle cx="90" cy="120" r="2"/><circle cx="250" cy="70" r="1.6"/><circle cx="410" cy="150" r="2.2"/><circle cx="1010" cy="60" r="2"/><circle cx="1180" cy="140" r="1.6"/><circle cx="1320" cy="90" r="2.4"/><circle cx="1260" cy="260" r="1.6"/><circle cx="50" cy="300" r="1.6"/><circle cx="330" cy="260" r="1.4"/></g>
 <g transform="translate(228 48) scale(.74)"><circle cx="690" cy="250" r="150" fill="url(#m)"/><g fill="#c9bb97"><circle cx="640" cy="205" r="24"/><circle cx="735" cy="290" r="34"/><circle cx="665" cy="325" r="14"/><circle cx="745" cy="180" r="12"/></g></g>
-<path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
-<g fill="#2b174f"><path d="M520 760V520l22-60 22 60v-60l14-40 14 40v-70l30-110 30 110v50l16-50 18 50v80l24-50 24 50v240z"/><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
+<g fill="#2b174f"><path d="M520 760V520l22-60 22 60v-60l14-40 14 40v-70l30-110 30 110v50l16-50 18 50v80l24-50 24 50v240z"/></g>
 <path d="M622 310l30 110v340h-14V420z" fill="#5f3d97"/><g fill="#86e6c8"><path d="M610 450q8-18 16 0v28h-16zM552 540q6-14 12 0v22h-12zM694 545q6-14 12 0v22h-12z"/></g>
-<path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/>
 </svg>
-<nav aria-label="Sections"><a href="#guild" id="gl">Events and roster</a><a href="#drops">Gear drops</a><a href="#does">What it does</a><a href="#events">How events work</a><a href="#add">Add the bot</a><a href="#help">Commands and help</a></nav>
-<div class="hero">
-<div><h1>Nox Dominus Tracker</h1>
-<p>A Discord bot for World of Warcraft: Forever guilds. It tracks who still needs which Tier 0 pieces, suggests what to run, and handles the sign-ups.</p>
-<a class="go" href="#add">Add it to your server</a></div>
-<div><div class="post"><div class="em">
-<div class="t">Scholomance</div>
-<div>📅 Tonight at 8:30 PM</div><div>👥 <b id="n">4/5</b> signed up</div>
-<div>🛡️ Tank <b>1/1</b> · 💚 Healer <b>1/1</b> · ⚔️ DPS <b id="d">2/3</b></div>
-<div style="margin-top:10px"><b>Drops this group needs</b></div>
-<div><b>Darkmaster Gandling:</b> Fizzwick, Magister's Crown</div><div><b>Rattlegore:</b> Tamsin, Shadowcraft Boots</div><div id="need" hidden><b>Jandice Barov:</b> You, Dreadmist Mantle</div>
-<div class="cls"><div><b>Mage (1)</b><span>⚔️ Fizzwick (Frost)</span></div><div><b>Priest (1)</b><span>💚 Sela (Holy)</span></div><div><b>Rogue (1)</b><span>⚔️ Tamsin (Combat)</span></div><div id="you" hidden><b>Warlock (1)</b><span>⚔️ You (Affliction)</span></div><div><b>Warrior (1)</b><span>🛡️ Brannoc (Protection)</span></div></div></div>
-<div class="btns"><button id="join" type="button">✅ Sign up</button><span>Late</span><span>Tentative</span><span>Bench</span><span>Absent</span></div></div>
-<p class="cap">A sample event post with made-up characters. Try Sign up.</p></div>
-</div>
+<svg viewBox="0 0 1400 760" preserveAspectRatio="none" aria-hidden="true"><g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
+<path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/></svg>
+<h1>Nox Dominus</h1>
 </header>
 <main>
 <section class="band" id="guild"><div class="in">
@@ -129,78 +73,8 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(
 <div class="folk" id="folk"></div>
 </div></section>
 
-<section class="band" id="drops"><div class="in">
-<h2>Where your Tier 0 set drops</h2>
-<p>Pick a class. The bot uses this same list to work out who needs what in each dungeon.</p>
-<div class="pick" id="pick" role="group" aria-label="Class"></div>
-<div class="set" id="set" aria-live="polite"></div>
-<p class="cap">Drop data from <a style="color:inherit" href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead's WoW Forever guide</a>.</p>
-</div></section>
-
-<section class="band" id="does"><div class="in">
-<h2>One menu runs everything</h2>
-<p>The bot posts a menu in its own channel. Members tap its buttons, so there are almost no commands to learn.</p>
-<div class="two">
-<div><h3>Gear checklists</h3><p>Everyone adds their character and checks off the pieces they have. The guild roster shows progress and missing slots.</p></div>
-<div><h3>What to run next</h3><p>The menu ranks the Tier 0 dungeons by how many boss drops the guild still needs there. Open one to see who needs each drop.</p></div>
-<div><h3>Best run tonight</h3><p>Members tap <b>I'm free tonight</b> and pick what they could bring. The bot suggests up to three dungeons, with a group for each.</p></div>
-<div><h3>Event alerts</h3><p>Pick the dungeons and raids you want. The bot tags you when someone schedules one.</p></div>
-<div><h3>Guild roster sync</h3><p>Each server picks its own guild. The bot reads the guild list from the Armory every 30 minutes and adds members at level 55 or higher. It never reads gear.</p></div>
-<div><h3>Dungeons and raids at every level</h3><p>Sign-ups cover leveling dungeons from Ragefire Chasm up, every high-level dungeon, and the raids Barrow Deeps, Hyjal Summit and Onyxia's Lair.</p></div>
-</div></div></section>
-
-<section class="band" id="events"><div class="in">
-<h2>From idea to pull time</h2>
-<p>Any member can create an event, up to three weeks ahead. Whoever creates it leads it.</p>
-<ol class="steps">
-<li><h3>Create</h3><p>Pick the place, day and time. Group size and a note are optional. The post goes in #signups and the server's Events list.</p></li>
-<li><h3>Sign up</h3><p>Members pick a character and spec, or answer Late, Tentative, Bench or Absent. Leaders need to sign up too.</p></li>
-<li><h3>Fill the gaps</h3><p>Full roles get a waitlist. When a spot opens, the next person moves up and gets tagged.</p></li>
-<li><h3>Go</h3><p>Everyone in the group is tagged 15 minutes before the start. The post is removed 4 hours after it.</p></li>
-</ol>
-<p style="margin-top:28px">Plans change, so the leader or an officer can tap <b>Manage</b> on the post to edit the event, move players, close sign-ups or cancel. Changing the time or canceling tags everyone who signed up.</p>
-</div></section>
-
-<section class="band" id="add"><div class="in">
-<h2>Add it to your server</h2>
-<p>You need Discord's Manage Server permission.</p>
-<!--SETUP-->
-<ol>
-<li><h3>Invite the bot</h3><p>Open the invite link, pick your server, leave every permission checked and choose <b>Authorize</b>. Ask the person who sent you this page for the link.</p></li>
-<li><h3>Make a sign-up channel</h3><p>Create a text channel named <code>signups</code> and keep that name, because the bot finds it by name. If it's private, give the bot View Channel, Send Messages, Embed Links and Read Message History.</p></li>
-<li><h3>Run <code>/setup</code> with your guild's name</h3><p>Enter the name in the <b>guild</b> option. Outside the US region, paste the link to your guild's Armory page instead. The bot creates a tracker channel, posts the menu and adds guild members at level 55 or higher. To use a channel you already have, pick it in the <b>channel</b> option. Times are US Eastern unless you set the <b>timezone</b> option.</p></li>
-<li><h3>Bring in your members</h3><p>Ask everyone to tap <b>Add or claim character</b>, check off the pieces they have, and choose their <b>Event alerts</b>.</p></li>
-</ol>
-<!--/SETUP-->
-</div></section>
-
-<section class="band" id="help"><div class="in help">
-<div><h2>Commands</h2>
-<p><code>/help</code> works in any channel. Use the others in the tracker channel. Officers, meaning anyone with Manage Server, can use them all. Members can use <code>/claim</code>, and <code>/gear</code>, <code>/remove</code> and <code>/release</code> on their own characters.</p>
-<dl>
-<dt><code>/help</code></dt><dd>Full instructions, shown only to you</dd>
-<dt><code>/claim</code></dt><dd>Pick your character from the guild roster</dd>
-<dt><code>/assign</code></dt><dd>Give a character to a member</dd>
-<dt><code>/release</code></dt><dd>Undo a claim</dd>
-<dt><code>/gear</code></dt><dd>Edit a character's Tier 0 pieces</dd>
-<dt><code>/remove</code></dt><dd>Stop tracking a character</dd>
-<dt><code>/sync</code></dt><dd>Update the guild list now</dd>
-<dt><code>/setup</code></dt><dd>Post a new menu, move it, or change the guild or time zone</dd>
-</dl></div>
-<div><h2>Quick fixes</h2>
-<p>Most problems are a permission or a missing character.</p>
-<dl class="fix">
-<dt>A new guild member is missing</dt><dd>Run <code>/sync</code>. Below level 55, they tap Add or claim character.</dd>
-<dt>Someone claimed the wrong character</dt><dd>An officer uses <code>/assign</code> to give it to the right player.</dd>
-<dt>The roster is empty or shows the wrong guild</dt><dd>Run <code>/setup</code> with your guild's name in the guild option. The old guild's characters are hidden, not deleted.</dd>
-<dt>The menu is gone</dt><dd>Run <code>/setup</code> with the options empty. Characters and gear are kept.</dd>
-<dt>Events won't post in #signups</dt><dd>Check the bot's four channel permissions, listed in the setup steps.</dd>
-<dt>Events aren't in the Events list</dt><dd>Give the bot's role Create Events.</dd>
-<dt>Checkboxes don't show up</dt><dd>Update the Discord app.</dd>
-</dl></div>
-</div></section>
 </main>
-<footer><p>Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
+<footer><p>Drop data from <a href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead</a>. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
 <script>
 {
 const S={"Druid": [["Head", "Wildheart Cowl", "Darkmaster Gandling", "Scholomance", 16720],
@@ -268,13 +142,6 @@ const S={"Druid": [["Head", "Wildheart Cowl", "Darkmaster Gandling", "Scholomanc
 ["Legs", "Legplates of Valor", "Baron Rivendare", "Stratholme (Undead)", 16732],
 ["Feet", "Boots of Valor", "Kirtonos the Herald", "Scholomance", 16734]]};
 const $=i=>document.getElementById(i),W='https://www.wowhead.com/forever/item=';
-const show=c=>{
-  $('set').innerHTML=S[c].map(([slot,item,boss,where,id])=>`<div><small>${slot}</small><a href="${W}${id}">${item}</a><span>${boss}</span><span>${where}</span></div>`).join('');
-  for(const b of $('pick').children)b.setAttribute('aria-pressed',b.textContent===c);
-};
-$('pick').innerHTML=Object.keys(S).map(c=>`<button type="button">${c}</button>`).join('');
-$('pick').onclick=e=>{if(e.target.closest('button'))show(e.target.textContent)};
-show('Mage');
 // The bot's public address on Railway. It answers with one guild's characters and events.
 const API='https://nd-tier-tracker-production.up.railway.app';
 // Names come from other people, so they're always added as text, never as HTML.
@@ -324,9 +191,7 @@ const load=async()=>{
   };
   $('find').hidden=!all.length;$('q').oninput=$('cls').onchange=draw;draw();
 };
-if(API)load().catch(fail);else $("guild").hidden=$("gl").hidden=true;
-let on=false;
-$('join').onclick=()=>{on=!on;$('you').hidden=$('need').hidden=!on;$('n').textContent=on?'5/5':'4/5';$('d').textContent=on?'3/3':'2/3';$('join').textContent=on?'Remove me':'✅ Sign up'};
+load().catch(fail);
 }
 </script>
 </body>
