@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base target="_blank"><!-- every link opens in a new tab -->
 <title>Achievements | Nox Dominus</title>
-<meta name="description" content="Achievement points and the newest achievements in the guild.">
+<meta name="description" content="The newest achievements, and how many each guild member has.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +26,8 @@
 <h2>Newest achievements</h2>
 <p id="note">Loading achievements…</p>
 <ul class="list narrow" id="recent"></ul>
-<div id="points" hidden><h2 style="margin-top:48px">Achievement points</h2>
-<p>Highest first. Open a member to see their newest achievements.</p>
+<div id="points" hidden><h2 style="margin-top:48px">Achievements earned</h2>
+<p>Most first. Open a member to see their newest achievements. The game shares achievements between all of a player's characters, so a low-level one can have a lot.</p>
 <div class="folk" id="members"></div></div>
 </div></section>
 </main>
@@ -42,7 +42,7 @@ const newest=a=>{
 const member=m=>{
   const d=el('details'),s=el('summary'),n=el('div'),p=el('div'),ul=el('ul');
   n.append(el('b',m.name),el('small',about(m)));
-  p.append(el('b',m.points),el('small',`${m.count} earned`));
+  p.append(el('b',m.count),el('small','earned'));
   s.append(face(m),n,p);d.append(s);
   for(const [name,at] of m.earned){const li=el('li',name),w=el('small');w.append(day(at));li.append(w);ul.append(li)}
   d.append(m.earned.length?ul:el('p','No achievements yet.'));return d;
