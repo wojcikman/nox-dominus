@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base target="_blank"><!-- every link opens in a new tab -->
 <title>Nox Dominus</title>
-<meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, who still needs which drop in each Tier 0 dungeon, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs and their Tier 0.5 progress. Night-time look with a moonlit citadel. Also called a guild roster or gear tracker.">
+<meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, who still needs which drop in each Tier 0 dungeon, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs and their Tier 0.5 progress. Night-time look with the guild's moon and stars emblem. Also called a guild roster or gear tracker.">
 <meta name="description" content="Scheduled events, who needs what in each Tier 0 dungeon, and guild members with the gear they still need.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1230'/%3E%3Cpath d='M21 5a11 11 0 1 0 6 17A12 12 0 0 1 21 5z' fill='%23f1e8d2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -21,11 +22,10 @@ h1{font-size:clamp(46px,6vw,68px)}h2{font-size:clamp(34px,4vw,46px);margin-botto
 p{margin:0 0 14px;max-width:66ch}
 a{color:var(--mint);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
-header{position:relative;background:linear-gradient(#150d29,#3a2068);overflow:hidden;height:clamp(260px,30vw,380px);padding:clamp(28px,5vw,64px) max(5vw,16px)}
-header h1{position:relative;max-width:1180px;margin:auto}
-header>svg{position:absolute;inset:0;width:100%;height:100%}
-header>.keep{inset:0 max(0px,9vw - 32px) 0 auto;width:auto;aspect-ratio:420/670}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--bone)}
+header{position:relative;background:linear-gradient(#050a21,#1c1244 55%,#3a2068);overflow:hidden;text-align:center;padding:clamp(24px,3vw,40px) 16px clamp(20px,2.4vw,32px)}
+header>svg{position:absolute;inset:auto 0 -1px;width:100%;height:50%}
+header img{position:relative;display:block;height:clamp(230px,26vw,330px);width:auto;margin:auto}
+header h1{position:relative;margin-top:clamp(14px,2vw,24px)}
 #guild{background:var(--night);padding-top:clamp(28px,4vw,48px)}
 #guild h2{font-size:clamp(32px,3.6vw,42px)}
 .ev{list-style:none;margin:18px 0 0;padding:0}
@@ -55,16 +55,10 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(
 </head>
 <body>
 <header>
-<div class="stars" aria-hidden="true"><i style="left:6%;top:14%"></i><i style="left:19%;top:9%"></i><i style="left:33%;top:17%"></i><i style="left:46%;top:8%"></i><i style="left:57%;top:24%"></i><i style="left:94%;top:12%"></i><i style="left:98%;top:30%"></i><i style="left:3%;top:38%"></i><i style="left:41%;top:33%"></i></div>
-<svg viewBox="0 0 1400 760" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/></svg>
-<svg class="keep" viewBox="460 90 420 670" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#fbf5e2"/><stop offset="1" stop-color="#dccfae"/></linearGradient></defs>
-<g transform="translate(228 48) scale(.74)"><circle cx="690" cy="250" r="150" fill="url(#m)"/><g fill="#c9bb97"><circle cx="640" cy="205" r="24"/><circle cx="735" cy="290" r="34"/><circle cx="665" cy="325" r="14"/><circle cx="745" cy="180" r="12"/></g></g>
-<g fill="#2b174f"><path d="M520 760V520l22-60 22 60v-60l14-40 14 40v-70l30-110 30 110v50l16-50 18 50v80l24-50 24 50v240z"/></g>
-<path d="M622 310l30 110v340h-14V420z" fill="#5f3d97"/><g fill="#86e6c8"><path d="M610 450q8-18 16 0v28h-16zM552 540q6-14 12 0v22h-12zM694 545q6-14 12 0v22h-12z"/></g>
-</svg>
-<svg viewBox="0 0 1400 760" preserveAspectRatio="none" aria-hidden="true"><g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
+<svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
+<g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
 <path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/></svg>
+<img src="emblem.png" width="680" height="752" alt="Nox Dominus emblem: a crescent moon ringed by stars">
 <h1>Nox Dominus</h1>
 </header>
 <main>
@@ -203,10 +197,10 @@ const member=c=>{
   }
   return d;
 };
-const dungeon=({name,boss,trash,sources},i)=>{
+const dungeon=({name,boss,trash,sources})=>{
   const d=el('details'),s=el('summary'),n=el('div');
   n.append(el('b',name),el('small',`${boss} boss ${boss===1?'drop':'drops'} needed, ${trash} from trash`));
-  s.append(n);d.append(s);d.open=i===0;
+  s.append(n);d.append(s);
   const ul=el('ul');
   for(const [source,items] of sources){
     const li=el('li');li.append(el('h3',source));
