@@ -6,7 +6,7 @@
 <base target="_blank"><!-- every link opens in a new tab -->
 <title>Nox Dominus</title>
 <meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, who still needs which drop in each Tier 0 dungeon, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs and their Tier 0.5 progress. Night-time look with the guild's moon and stars emblem. Also called a guild roster or gear tracker.">
-<meta name="description" content="Scheduled events, who needs what in each Tier 0 dungeon, and guild members with the gear they still need.">
+<meta name="description" content="Guild members with the gear they still need, scheduled events, and who needs what in each Tier 0 dungeon.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,16 +63,16 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(
 </header>
 <main>
 <section class="band" id="guild"><div class="in">
-<h2>Scheduled events</h2>
+<h2 id="who">Guild members</h2>
+<p id="folknote">Loading guild members…</p>
+<div class="find" id="find" hidden><label>Find a character<input id="q" type="search" autocomplete="off"></label><label>Class<select id="cls"><option value="">All classes</option></select></label></div>
+<div class="folk" id="folk"></div>
+<h2 style="margin-top:48px">Scheduled events</h2>
 <p id="evnote">Loading events…</p>
 <ul class="ev" id="ev"></ul>
 <h2 style="margin-top:48px">Who needs what</h2>
 <p id="runnote">Loading dungeons…</p>
 <div class="folk runs" id="runs"></div>
-<h2 style="margin-top:48px" id="who">Guild members</h2>
-<p id="folknote">Loading guild members…</p>
-<div class="find" id="find" hidden><label>Find a character<input id="q" type="search" autocomplete="off"></label><label>Class<select id="cls"><option value="">All classes</option></select></label></div>
-<div class="folk" id="folk"></div>
 </div></section>
 
 </main>
