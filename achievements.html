@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_blank"><!-- every link opens in a new tab -->
+<title>Achievements | Nox Dominus</title>
+<meta name="description" content="Achievement points and the newest achievements in the guild.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<nav aria-label="Pages"><ul><li><a href="./" target="_self">Guild</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self">News</a></li><li><a href="achievements.html" target="_self" aria-current="page">Achievements</a></li></ul></nav>
+<header class="small">
+<svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
+<g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
+<path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/></svg>
+<img src="emblem.png" width="680" height="752" alt="Nox Dominus emblem: a crescent moon ringed by stars">
+<h1>Nox Dominus</h1>
+</header>
+<main>
+<section class="band" id="guild"><div class="in">
+<h2>Newest achievements</h2>
+<p id="note">Loading achievements…</p>
+<ul class="list narrow" id="recent"></ul>
+<div id="points" hidden><h2 style="margin-top:48px">Achievement points</h2>
+<p>Highest first. Open a member to see their newest achievements.</p>
+<div class="folk" id="members"></div></div>
+</div></section>
+</main>
+<footer><p>Character data from Blizzard. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
+<script src="site.js?v=1"></script>
+<script>
+{
+const newest=a=>{
+  const li=el('li'),d=el('div');
+  d.append(el('b',a.name),el('small',a.who.name));li.append(face(a.who),d,day(a.at));return li;
+};
+const member=m=>{
+  const d=el('details'),s=el('summary'),n=el('div'),p=el('div'),ul=el('ul');
+  n.append(el('b',m.name),el('small',about(m)));
+  p.append(el('b',m.points),el('small',`${m.count} earned`));
+  s.append(face(m),n,p);d.append(s);
+  for(const [name,at] of m.earned){const li=el('li',name),w=el('small');w.append(day(at));li.append(w);ul.append(li)}
+  d.append(m.earned.length?ul:el('p','No achievements yet.'));return d;
+};
+const load=async()=>{
+  const {members,recent}=await get('/achievements.json');
+  $('note').textContent=recent.length?'The latest from everyone in the guild. Levels are on the News page.':'No achievements yet. They show up after the bot reads them from Blizzard.';
+  $('recent').replaceChildren(...recent.map(newest));
+  $('points').hidden=!members.length;
+  columns($('members'),members.map(member));
+};
+load().catch(()=>{$('note').textContent="Achievements can't be loaded right now. Try again in a few minutes."});
+}
+</script>
+</body>
+</html>

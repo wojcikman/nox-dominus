@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_blank"><!-- every link opens in a new tab -->
+<title>News | Nox Dominus</title>
+<meta name="description" content="Level milestones, new members and boss kills in the guild.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<nav aria-label="Pages"><ul><li><a href="./" target="_self">Guild</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self" aria-current="page">News</a></li><li><a href="achievements.html" target="_self">Achievements</a></li></ul></nav>
+<header class="small">
+<svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
+<g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
+<path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/></svg>
+<img src="emblem.png" width="680" height="752" alt="Nox Dominus emblem: a crescent moon ringed by stars">
+<h1>Nox Dominus</h1>
+</header>
+<main>
+<section class="band" id="guild"><div class="in">
+<h2>Guild news</h2>
+<p id="note">Loading news…</p>
+<ul class="list narrow" id="list"></ul>
+</div></section>
+</main>
+<footer><p>Character data from Blizzard. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
+<script src="site.js?v=1"></script>
+<script>
+{
+const TEXT={
+  level:n=>[n.who.name,`Reached level ${n.detail}`],
+  joined:n=>[n.who.name,'Joined the guild'],
+  kill:n=>[n.detail,'Defeated by the guild'],
+  guild:n=>[n.detail,'Guild achievement'],
+};
+const item=n=>{
+  const li=el('li'),d=el('div'),[title,text]=TEXT[n.kind](n);
+  d.append(el('b',title),el('small',text));li.append(face(n.who),d,day(n.at));return li;
+};
+const load=async()=>{
+  const news=(await get('/news.json')).news.filter(n=>TEXT[n.kind]);
+  $('note').textContent=news.length?'Level milestones, new members, boss kills and guild achievements, newest first.':'Nothing yet. Level milestones, new members and boss kills will show up here.';
+  $('list').replaceChildren(...news.map(item));
+};
+load().catch(()=>{$('note').textContent="News can't be loaded right now. Try again in a few minutes."});
+}
+</script>
+</body>
+</html>

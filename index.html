@@ -11,49 +11,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--night:#1b1230;--deep:#120b22;--plum:#4a2a86;--bone:#f1e8d2;--ink:#efe9f7;--soft:#c3b6da;--mint:#86e6c8;--line:#46376a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
-.in{max-width:1180px;margin:auto}
-h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--bone);text-wrap:balance}
-h1{font-size:clamp(46px,6vw,68px)}h2{font-size:clamp(34px,4vw,46px);margin-bottom:12px}
-p{margin:0 0 14px;max-width:66ch}
-a{color:var(--mint);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
-header{position:relative;background:linear-gradient(#050a21,#1c1244 55%,#3a2068);overflow:hidden;text-align:center;padding:clamp(24px,3vw,40px) 16px clamp(20px,2.4vw,32px)}
-header>svg{position:absolute;inset:auto 0 -1px;width:100%;height:50%}
-header img{position:relative;display:block;height:clamp(230px,26vw,330px);width:auto;margin:auto}
-header h1{position:relative;margin-top:clamp(14px,2vw,24px)}
-#guild{background:var(--night);padding-top:clamp(28px,4vw,48px)}
-#guild h2{font-size:clamp(32px,3.6vw,42px)}
-.ev{list-style:none;margin:18px 0 0;padding:0}
-.ev li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:4px 24px;align-items:baseline;border-top:1px solid var(--line);padding:14px 0}
-.ev b{font-size:19px;color:var(--bone)}.ev span{color:var(--soft)}
-.find{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
-.find label{font-size:15px;color:var(--soft);display:grid;gap:4px}
-.find input,.find select{font:16px "Alegreya Sans",system-ui,sans-serif;min-height:44px;width:240px;max-width:100%;background:#0b0618;color:var(--ink);border:1px solid #7d68aa;border-radius:8px;padding:0 12px}
-.folk{columns:3 320px;column-gap:32px}
-.folk details{break-inside:avoid;border-top:1px solid var(--line)}
-.folk summary{cursor:pointer;min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) 88px 14px;gap:12px;align-items:center;padding:8px 0;list-style:none}
-.folk summary::-webkit-details-marker{display:none}
-.folk summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.folk [open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
-.folk summary:hover b{text-decoration:underline}
-.folk b{color:var(--bone);font-size:18px;overflow-wrap:anywhere}.folk small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
-.bar{height:6px;border-radius:3px;background:#3d2f60;margin-top:5px}.bar i{display:block;height:100%;border-radius:3px;background:var(--mint)}
-.folk ul{list-style:none;margin:0;padding:0 0 14px}.folk li{padding:5px 0;line-height:1.35}
-.runs{columns:auto}.runs summary{grid-template-columns:minmax(0,1fr) 14px}.runs summary b{font-size:20px}
-.runs ul{columns:3 300px;column-gap:32px}.runs li{break-inside:avoid;padding:0 0 16px}
-.folk h3{font-size:17px;line-height:1.3;margin:0;color:var(--bone)}
-.runs li div{margin-top:3px;overflow-wrap:anywhere}.runs i{font-style:normal;color:#a797c4}
-.folk p{color:var(--soft);padding-bottom:14px;margin:0;font-size:16px}
-footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(5vw,16px)}footer p{margin:0 auto;max-width:1180px}
-@media(max-width:560px){.ev li{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
+<nav aria-label="Pages"><ul><li><a href="./" target="_self" aria-current="page">Guild</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self">News</a></li><li><a href="achievements.html" target="_self">Achievements</a></li></ul></nav>
 <header>
 <svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
 <g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
@@ -77,6 +38,7 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:28px max(
 
 </main>
 <footer><p>Drop data from <a href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead</a>. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
+<script src="site.js?v=1"></script>
 <script>
 {
 const S={"Druid": [["Head", "Wildheart Cowl", "Darkmaster Gandling", "Scholomance", 16720, ["Scholomance"]],
@@ -155,11 +117,6 @@ const U={"Druid": [["Feralheart Cowl", 22109], ["Feralheart Spaulders", 22112], 
 "Warrior": [["Helm of Heroism", 21999], ["Spaulders of Heroism", 22001], ["Breastplate of Heroism", 21997], ["Bracers of Heroism", 21996], ["Gauntlets of Heroism", 21998], ["Belt of Heroism", 21994], ["Legplates of Heroism", 22000], ["Boots of Heroism", 21995]]};
 const PARTS=[["Wrists"], ["Hands", "Waist"], ["Shoulders", "Legs", "Feet"], ["Head", "Chest"]];
 const DUNGEONS=["Scholomance", "Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"],TRASH='Any trash mob (BoE)';
-const $=i=>document.getElementById(i),W='https://www.wowhead.com/forever/item=';
-// The bot's public address on Railway. It answers with one guild's characters and events.
-const API='https://nd-tier-tracker-production.up.railway.app';
-// Names come from other people, so they're always added as text, never as HTML.
-const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const event=e=>{
   const li=el('li'),when=el('span',new Date(e.starts*1000).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
   const spots=e.roles.map(([r,n,max])=>`${r} ${n}/${max}`).join(', ')+(e.waitlist?`, ${e.waitlist} on the waitlist`:'')+(e.closed?'. Sign-ups are closed.':'');
@@ -169,11 +126,11 @@ const upgraded=c=>c.upgraded||[]; // missing until the bot has been updated
 const unknown=c=>!c.claimed&&!c.have;
 const member=c=>{
   const d=el('details'),s=el('summary'),n=el('div'),p=el('div');
-  n.append(el('b',c.name),el('small',c.cls));
+  n.append(el('b',c.name),el('small',about(c)));
   p.append(el('small',unknown(c)?'No gear info':`${c.have} of 8`));
-  if(!unknown(c)){const bar=el('div',null,'bar'),i=el('i');i.style.width=c.have/8*100+'%';bar.append(i);p.append(bar)}
+  if(!unknown(c))p.append(bar(c.have,8));
   if(upgraded(c).length)p.append(el('small',`Tier 0.5: ${upgraded(c).length}`));
-  s.append(n,p);d.append(s);
+  s.append(face(c),n,p);d.append(s);
   if(unknown(c))d.append(el('p',"Nobody has claimed this character yet, so the bot doesn't know its gear."));
   else if(!c.missing.length)d.append(el('p','The Tier 0 set is complete.'));
   else{
@@ -234,9 +191,7 @@ const fail=()=>{
   $('folknote').textContent="The roster can't be loaded right now. Try again in a few minutes.";
 };
 const load=async()=>{
-  const r=await fetch(API+'/guild.json',{signal:AbortSignal.timeout(15000)});
-  if(!r.ok)throw Error(r.status);
-  const {guild,characters,events}=await r.json();
+  const {guild,characters,events}=await get('/guild.json');
   if(guild)$('who').textContent=guild+' members';
   $('evnote').textContent=events.length?'Sign up in #signups on Discord. Times are in your own time zone.':'Nothing is scheduled right now.';
   $('ev').replaceChildren(...events.map(event));
@@ -244,11 +199,12 @@ const load=async()=>{
   const all=characters.filter(c=>S[c.cls]).sort((a,b)=>unknown(a)-unknown(b)||a.name.localeCompare(b.name));
   $('runs').replaceChildren(...(all.length?needs(all).map(dungeon):[]));
   $('runnote').textContent=!all.length?'No characters yet.':'Tier 0 dungeons, with the most needed boss drops first.'+(all.some(unknown)?" Names in gray haven't been claimed in Discord, so their gear isn't known and they may already have the piece.":'');
-  $('cls').append(...Object.keys(S).map(c=>el('option',c)));
+  $('cls').append(...CLASSES.map(c=>el('option',c)));
+  const rows=new Map(all.map(c=>[c,member(c)])); // kept, so an open member stays open while searching
   const draw=()=>{
     const q=$('q').value.trim().toLowerCase(),c=$('cls').value;
     const hit=all.filter(m=>m.name.toLowerCase().includes(q)&&(!c||m.cls===c));
-    $('folk').replaceChildren(...hit.map(member));
+    columns($('folk'),hit.map(c=>rows.get(c)));
     $('folknote').textContent=!all.length?'No characters yet.':hit.length?'Open a character to see which Tier 0 pieces they still need, and their Tier 0.5 progress.':'No characters match.';
   };
   $('find').hidden=!all.length;$('q').oninput=$('cls').onchange=draw;draw();
