@@ -34,6 +34,10 @@
 <script src="site.js?v=3"></script>
 <script>
 {
+// To the item a recipe makes. Enchants and the like make none, so those open a Wowhead search.
+const link=([name,,item])=>{
+  const a=el('a',name);a.href=item?W+item:'https://www.wowhead.com/forever/search?q='+encodeURIComponent(name);return a;
+};
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
 // One member of a profession. Picking them shows their recipes below the members.
 const crafter=(m,known,box)=>{
@@ -53,7 +57,7 @@ const crafter=(m,known,box)=>{
     const top=el('div',null,'top'),name=el('div'),x=el('button','Close'),ul=el('ul'),title=el('h3',m.name);
     title.tabIndex=-1;name.append(title,el('p',`Knows ${plural(known.length,'recipe')}`));
     x.type='button';x.onclick=()=>{row.click();row.focus()};top.append(name,x);
-    ul.append(...known.map(k=>el('li',k)));box.replaceChildren(top,ul);
+    ul.append(...known.map(k=>{const li=el('li');li.append(link(k));return li}));box.replaceChildren(top,ul);
     title.focus({preventScroll:true});
     box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   };
@@ -63,15 +67,15 @@ const profession=p=>{
   const d=el('details'),s=el('summary'),n=el('div'),ul=el('ul',null,'crew'),box=el('section',null,'one book');
   n.append(el('b',p.name),el('small',`${plural(p.members.length,'member')}, highest skill ${p.members[0].skill}`+(p.recipes.length?`, ${plural(p.recipes.length,'recipe')} known`:'')));
   box.hidden=true;box.setAttribute('aria-label',`${p.name} recipes`);
-  s.append(n);ul.append(...p.members.map((m,i)=>crafter(m,p.recipes.filter(([,who])=>who.includes(i)).map(([name])=>name),box)));
+  s.append(n);ul.append(...p.members.map((m,i)=>crafter(m,p.recipes.filter(([,who])=>who.includes(i)),box)));
   d.append(s,ul,box);return d;
 };
-const recipe=([name,who,p])=>{
-  const li=el('li');li.append(el('b',name),el('small',`${p.name}: ${who.map(i=>p.members[i].name).join(', ')}`));return li;
+const recipe=([name,who,item,p])=>{
+  const li=el('li'),b=el('b');b.append(link([name,who,item]));li.append(b,el('small',`${p.name}: ${who.map(i=>p.members[i].name).join(', ')}`));return li;
 };
 const load=async()=>{
   const {professions}=await get('/professions.json');
-  const recipes=professions.flatMap(p=>p.recipes.map(([name,who])=>[name,who,p]));
+  const recipes=professions.flatMap(p=>p.recipes.map(([name,who,item])=>[name,who,item,p]));
   if(!professions.length){$('note').textContent='No professions yet. They show up within about 30 minutes of the bot reading them from Blizzard.';return}
   if(!recipes.length)$('ask').textContent='Find a member';
   const all=professions.map(p=>[p,profession(p)]);
