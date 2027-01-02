@@ -4,6 +4,7 @@ The public page with the guild's scheduled events and members, read live from th
 https://wojcikman.github.io/nox-dominus/
 
 - `index.html`: members, events and who needs what
+- `members.html`: everyone's rank, level, class and race. Names of ranks go in `RANKS` at the top of its script
 - `professions.html`, `news.html`, `achievements.html`: the other pages in the menu
 - `privacy.html` and `terms.html`: the privacy policy and terms for the Discord bot. They're unlisted on
   purpose, so don't link to them from the other pages. Discord's app settings hold their addresses.
