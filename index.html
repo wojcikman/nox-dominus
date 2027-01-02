@@ -56,14 +56,14 @@ const progress=c=>{
   if(upgraded(c).length)box.append(el('small',`Tier 0.5: ${upgraded(c).length}`));
   return box;
 };
-// One member. Picking one the bot tracks opens the details in a row below it.
+// One member. Picking one opens the details in a row below it.
 const line=(m,pick)=>{
   const tr=el('tr'),name=el('th'),box=el('div'),n=el('div'),gear=el('td');
-  const who=el(m.gear?'button':'b',m.name);
+  const who=el('button',m.name);
   name.scope='row';n.append(who,el('small',[about(m),m.race].filter(Boolean).join(', ')));
   box.append(face(m),n);name.append(box);gear.append(progress(m.gear));
   tr.append(name,...COLUMNS.slice(1,-1).map(c=>el('td',c[1](m))),gear);
-  if(m.gear){who.type='button';who.setAttribute('aria-expanded','false');tr.className='can';tr.onclick=()=>pick(m)}
+  who.type='button';who.setAttribute('aria-expanded','false');tr.className='can';tr.onclick=()=>pick(m);
   return tr;
 };
 // The full-body picture, or the small one, or a letter while Blizzard has neither.
@@ -92,8 +92,9 @@ const tier=(title,pieces)=>{
 const details=(c,close)=>{
   const head=el('div',null,'top'),name=el('div'),x=el('button','Close'),body=el('div',null,'sets'),right=el('div');
   const title=el('h3',c.name);title.tabIndex=-1;
-  name.append(title,el('p',about(c)));x.type='button';x.onclick=close;head.append(name,x);
-  if(unknown(c))body.append(el('p',"Nobody has claimed this character yet, so the bot doesn't know its gear."));
+  name.append(title,el('p',[about(c),c.race,rank(c)].filter(Boolean).join(', ')));x.type='button';x.onclick=close;head.append(name,x);
+  if(!c.gear)body.append(el('p',"This character isn't in the Discord tracker, so its gear isn't known. To add it, click Add or claim character in Discord."));
+  else if(unknown(c))body.append(el('p',"Nobody has claimed this character yet, so the bot doesn't know its gear."));
   else{
     const up=upgraded(c);
     body.append(tier('Tier 0',S[c.cls].map(([slot,item,boss,where,id])=>{
@@ -123,7 +124,7 @@ const load=async()=>{
   const pick=m=>{
     if(m===open)return close();
     mark(false);open=m;mark(true);
-    one.replaceChildren(...details({...m,...m.gear,level:m.level||m.gear.level},close));lines.get(m).after(more);
+    one.replaceChildren(...details({...m.gear,...m,render:m.render||m.gear?.render},close));lines.get(m).after(more);
     one.querySelector('h3').focus({preventScroll:true});
     lines.get(m).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   };
@@ -141,7 +142,7 @@ const load=async()=>{
     if(open&&!hit.includes(open)){mark(false);open=null}
     $('all').tBodies[0].replaceChildren(...hit.flatMap(m=>m===open?[lines.get(m),more]:[lines.get(m)]));
     $('all').hidden=!hit.length;
-    $('note').textContent=!members.length?'No members yet.':!hit.length?'No members match.':`${hit.length} ${hit.length===1?'member':'members'}. Pick one to see the Tier 0 and Tier 0.5 pieces they have and still need. Characters marked "Not tracked" aren't in the Discord tracker.`;
+    $('note').textContent=!members.length?'No members yet.':!hit.length?'No members match.':`${hit.length} ${hit.length===1?'member':'members'}. Pick one to see their portrait, and the Tier 0 and Tier 0.5 pieces they have and still need. Gear isn't known for characters marked "Not tracked".`;
   };
   $('all').tHead.rows[0].append(...heads);
   $('sort').append(...COLUMNS.map(([title],i)=>{const o=el('option',title);o.value=i;return o}));
