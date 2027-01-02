@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_blank"><!-- every link opens in a new tab -->
+<title>Events | Nox Dominus</title>
+<meta name="description" content="A calendar of scheduled events, and who needs what in each Tier 0 dungeon.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=5">
+</head>
+<body>
+<nav aria-label="Pages"><ul><li><a href="./" target="_self">Members</a></li><li><a href="events.html" target="_self" aria-current="page">Events</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self">News</a></li><li><a href="achievements.html" target="_self">Achievements</a></li></ul></nav>
+<header class="small">
+<svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
+<g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
+<path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/></svg>
+<img src="emblem.png" width="680" height="752" alt="Nox Dominus emblem: a crescent moon ringed by stars">
+<h1>Nox Dominus</h1>
+</header>
+<main>
+<section class="band" id="guild"><div class="in">
+<h2>Scheduled events</h2>
+<p id="evnote">Loading events…</p>
+<div id="cal" hidden>
+<div class="turn"><button type="button" id="prev" aria-label="Previous month">&lsaquo;</button><h3 id="month" aria-live="polite"></h3><button type="button" id="next" aria-label="Next month">&rsaquo;</button></div>
+<table class="month"><thead><tr></tr></thead><tbody></tbody></table>
+</div>
+<ul class="ev" id="ev"></ul>
+<h2 style="margin-top:48px">Who needs what</h2>
+<p id="runnote">Loading dungeons…</p>
+<div class="folk runs" id="runs"></div>
+</div></section>
+
+</main>
+<footer><p>Drop data from <a href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead</a>. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
+<script src="site.js?v=3"></script>
+<script src="gear.js?v=1"></script>
+<script>
+{
+const event=(e,i)=>{
+  const li=el('li'),when=el('span',new Date(e.starts*1000).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
+  const spots=e.roles.map(([r,n,max])=>`${r} ${n}/${max}`).join(', ')+(e.waitlist?`, ${e.waitlist} on the waitlist`:'')+(e.closed?'. Sign-ups are closed.':'');
+  li.id='event'+i;li.append(el('b',e.place),when,el('span',spots));return li;
+};
+// One month as a grid, weeks from Sunday. Times and days are in the visitor's own time zone.
+const calendar=events=>{
+  const now=new Date(),key=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`,days=new Map();
+  events.forEach((e,i)=>{const k=key(new Date(e.starts*1000));days.set(k,[...days.get(k)||[],[e,i]])});
+  for(let d=0;d<7;d++){
+    const date=new Date(2023,0,1+d),th=el('th',date.toLocaleDateString([],{weekday:'short'})); // January 1, 2023 was a Sunday
+    th.scope='col';document.querySelector('.month thead tr').append(th);
+  }
+  let shown=0; // months from now
+  const draw=()=>{
+    const first=new Date(now.getFullYear(),now.getMonth()+shown,1),y=first.getFullYear(),m=first.getMonth();
+    $('month').textContent=first.toLocaleDateString([],{month:'long',year:'numeric'});
+    $('prev').disabled=!shown; // the bot only shares events that haven't started
+    const last=new Date(y,m+1,0).getDate(),weeks=[];
+    for(let day=1-first.getDay();day<=last;day+=7){
+      const tr=el('tr');
+      for(let d=day;d<day+7;d++){
+        const td=el('td');tr.append(td);
+        if(d<1||d>last){td.className='out';continue}
+        const date=new Date(y,m,d),k=key(date);
+        td.append(el('span',d,'num'));
+        if(k===key(now)){td.className='today';td.setAttribute('aria-current','date')}
+        for(const [e,i] of days.get(k)||[]){
+          const a=el('a',null,'on'),time=new Date(e.starts*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+          a.href='#event'+i;a.target='_self';a.setAttribute('aria-label',`${e.place}, ${time}`);
+          a.append(el('b',time),el('span',e.place));td.append(a);
+        }
+      }
+      weeks.push(tr);
+    }
+    document.querySelector('.month tbody').replaceChildren(...weeks);
+  };
+  $('prev').onclick=()=>{shown--;draw()};$('next').onclick=()=>{shown++;draw()};
+  $('cal').hidden=false;draw();
+};
+const dungeon=({name,boss,trash,sources})=>{
+  const d=el('details'),s=el('summary'),n=el('div');
+  n.append(el('b',name),el('small',`${boss} boss ${boss===1?'drop':'drops'} needed, ${trash} from trash`));
+  s.append(n);d.append(s);
+  const ul=el('ul');
+  for(const [source,items] of sources){
+    const li=el('li');li.append(el('h3',source));
+    for(const {item,id,who} of items.values()){
+      const row=el('div'),a=el('a',item);a.href=W+id;row.append(a,': ');
+      who.forEach((c,k)=>row.append(k?', ':'',el(unknown(c)?'i':'span',c.name)));
+      li.append(row);
+    }
+    ul.append(li);
+  }
+  d.append(sources.length?ul:el('p','Nobody needs anything here.'));
+  return d;
+};
+// Same order as "Run next" in Discord: most boss drops needed first, then trash drops.
+const needs=all=>DUNGEONS.map(name=>{
+  const sources=new Map();let boss=0,trash=0;
+  for(const c of all)for(const [slot,item,source,,id,places] of S[c.cls]){
+    if(!c.missing.includes(slot)||!places.includes(name))continue;
+    source===TRASH?trash++:boss++;
+    if(!sources.has(source))sources.set(source,new Map());
+    const items=sources.get(source);
+    if(!items.has(id))items.set(id,{item,id,who:[]});
+    items.get(id).who.push(c);
+  }
+  const size=([,items])=>[...items.values()].reduce((n,x)=>n+x.who.length,0);
+  return {name,boss,trash,sources:[...sources].sort((a,b)=>(a[0]===TRASH)-(b[0]===TRASH)||size(b)-size(a))};
+}).sort((a,b)=>b.boss-a.boss||b.trash-a.trash);
+const fail=()=>{
+  $('runnote').textContent="This list can't be loaded right now.";
+  $('evnote').textContent="Events can't be loaded right now. Check #signups in Discord.";
+};
+const load=async()=>{
+  const {characters,events}=await get('/guild.json');
+  $('evnote').textContent=events.length?'Sign up in #signups on Discord. Times are in your own time zone.':'Nothing is scheduled right now.';
+  events.sort((a,b)=>a.starts-b.starts);calendar(events);
+  $('ev').replaceChildren(...events.map(event));
+  // Characters with known gear first, then by name.
+  const all=characters.filter(c=>S[c.cls]).sort((a,b)=>unknown(a)-unknown(b)||a.name.localeCompare(b.name));
+  $('runs').replaceChildren(...(all.length?needs(all).map(dungeon):[]));
+  $('runnote').textContent=!all.length?'No characters yet.':'Tier 0 dungeons, with the most needed boss drops first.'+(all.some(unknown)?" Names in gray haven't been claimed in Discord, so their gear isn't known and they may already have the piece.":'');
+};
+load().catch(fail);
+}
+</script>
+</body>
+</html>

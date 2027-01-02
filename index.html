@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base target="_blank"><!-- every link opens in a new tab -->
 <title>Nox Dominus</title>
-<meta name="claude:search" content="A World of Warcraft: Forever guild page. Shows scheduled dungeon and raid events, who still needs which drop in each Tier 0 dungeon, and a searchable list of guild members that expands to show the Tier 0 gear each one still needs and their Tier 0.5 progress. Night-time look with the guild's moon and stars emblem. Also called a guild roster or gear tracker.">
-<meta name="description" content="Guild members with the gear they still need, scheduled events, and who needs what in each Tier 0 dungeon.">
+<meta name="claude:search" content="A World of Warcraft: Forever guild page. Lists every guild member with portrait, rank, level, class, race and Tier 0 gear progress, and opens to show the pieces each one has and still needs. Other pages have a calendar of events, professions, news and achievements. Night-time look with the guild's moon and stars emblem. Also called a guild roster or gear tracker.">
+<meta name="description" content="Everyone in the guild, with their rank, level, class, race and Tier 0 progress.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
-<nav aria-label="Pages"><ul><li><a href="./" target="_self" aria-current="page">Guild</a></li><li><a href="members.html" target="_self">Members</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self">News</a></li><li><a href="achievements.html" target="_self">Achievements</a></li></ul></nav>
+<nav aria-label="Pages"><ul><li><a href="./" target="_self" aria-current="page">Members</a></li><li><a href="events.html" target="_self">Events</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self">News</a></li><li><a href="achievements.html" target="_self">Achievements</a></li></ul></nav>
 <header>
 <svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
 <g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
@@ -25,115 +25,46 @@
 <main>
 <section class="band" id="guild"><div class="in">
 <h2 id="who">Guild members</h2>
-<p id="folknote">Loading guild members…</p>
-<div class="find" id="find" hidden><label>Find a character<input id="q" type="search" autocomplete="off"></label><label>Class<select id="cls"><option value="">All classes</option></select></label></div>
-<div class="folk" id="folk"></div>
-<section class="one" id="one" aria-label="Character" hidden></section>
-<h2 style="margin-top:48px">Scheduled events</h2>
-<p id="evnote">Loading events…</p>
-<ul class="ev" id="ev"></ul>
-<h2 style="margin-top:48px">Who needs what</h2>
-<p id="runnote">Loading dungeons…</p>
-<div class="folk runs" id="runs"></div>
+<p id="note">Loading guild members…</p>
+<div class="find" id="find" hidden><label>Find a member<input id="q" type="search" autocomplete="off"></label><label>Class<select id="cls"><option value="">All classes</option></select></label><label class="sort">Sort by<select id="sort"></select></label></div>
+<table class="all" id="all" hidden><thead><tr></tr></thead><tbody></tbody></table>
 </div></section>
-
 </main>
-<footer><p>Drop data from <a href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead</a>. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
+<footer><p>Character data from Blizzard. Drop data from <a href="https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards">Wowhead</a>. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
 <script src="site.js?v=3"></script>
+<script src="gear.js?v=1"></script>
 <script>
 {
-const S={"Druid": [["Head", "Wildheart Cowl", "Darkmaster Gandling", "Scholomance", 16720, ["Scholomance"]],
-["Shoulders", "Wildheart Spaulders", "Gizrul the Slavener", "Lower Blackrock Spire", 16718, ["Lower Blackrock Spire"]],
-["Chest", "Wildheart Vest", "General Drakkisath", "Upper Blackrock Spire", 16706, ["Upper Blackrock Spire"]],
-["Wrists", "Wildheart Bracers", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides)", 16714, ["Scholomance", "Stratholme (Live)", "Stratholme (Undead)"]],
-["Hands", "Wildheart Gloves", "The Unforgiven", "Stratholme (Live)", 16717, ["Stratholme (Live)"]],
-["Waist", "Wildheart Belt", "Any trash mob (BoE)", "Scholomance, Blackrock Spire (Lower and Upper)", 16716, ["Scholomance", "Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Legs", "Wildheart Kilt", "Baron Rivendare", "Stratholme (Undead)", 16719, ["Stratholme (Undead)"]],
-["Feet", "Wildheart Boots", "Mother Smolderweb", "Lower Blackrock Spire", 16715, ["Lower Blackrock Spire"]]], "Hunter": [["Head", "Beaststalker's Cap", "Darkmaster Gandling", "Scholomance", 16677, ["Scholomance"]],
-["Shoulders", "Beaststalker's Mantle", "Overlord Wyrmthalak", "Lower Blackrock Spire", 16679, ["Lower Blackrock Spire"]],
-["Chest", "Beaststalker's Tunic", "General Drakkisath", "Upper Blackrock Spire", 16674, ["Upper Blackrock Spire"]],
-["Wrists", "Beaststalker's Bindings", "Any trash mob (BoE)", "Stratholme (both sides), Blackrock Spire (Lower and Upper)", 16681, ["Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Hands", "Beaststalker's Gloves", "War Master Voone", "Lower Blackrock Spire", 16676, ["Lower Blackrock Spire"]],
-["Waist", "Beaststalker's Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16680, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Legs", "Beaststalker's Pants", "Baron Rivendare", "Stratholme (Undead)", 16678, ["Stratholme (Undead)"]],
-["Feet", "Beaststalker's Boots", "Nerub'enkan", "Stratholme (Undead)", 16675, ["Stratholme (Undead)"]]], "Mage": [["Head", "Magister's Crown", "Darkmaster Gandling", "Scholomance", 16686, ["Scholomance"]],
-["Shoulders", "Magister's Mantle", "Ras Frostwhisper", "Scholomance", 16689, ["Scholomance"]],
-["Chest", "Magister's Robes", "General Drakkisath", "Upper Blackrock Spire", 16688, ["Upper Blackrock Spire"]],
-["Wrists", "Magister's Bindings", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16683, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Hands", "Magister's Gloves", "Doctor Theolen Krastinov", "Scholomance", 16684, ["Scholomance"]],
-["Waist", "Magister's Belt", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides), Blackrock Spire (Lower and Upper)", 16685, ["Scholomance", "Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Legs", "Magister's Leggings", "Baron Rivendare", "Stratholme (Undead)", 16687, ["Stratholme (Undead)"]],
-["Feet", "Magister's Boots", "Hearthsinger Forresten", "Stratholme (Live)", 16682, ["Stratholme (Live)"]]], "Paladin": [["Head", "Lightforge Helm", "Darkmaster Gandling", "Scholomance", 16727, ["Scholomance"]],
-["Shoulders", "Lightforge Spaulders", "The Beast", "Upper Blackrock Spire", 16729, ["Upper Blackrock Spire"]],
-["Chest", "Lightforge Breastplate", "General Drakkisath", "Upper Blackrock Spire", 16726, ["Upper Blackrock Spire"]],
-["Wrists", "Lightforge Bracers", "Any trash mob (BoE)", "Scholomance", 16722, ["Scholomance"]],
-["Hands", "Lightforge Gauntlets", "Timmy the Cruel", "Stratholme (Live)", 16724, ["Stratholme (Live)"]],
-["Waist", "Lightforge Belt", "Any trash mob (BoE)", "Stratholme (both sides)", 16723, ["Stratholme (Live)", "Stratholme (Undead)"]],
-["Legs", "Lightforge Legplates", "Baron Rivendare", "Stratholme (Undead)", 16728, ["Stratholme (Undead)"]],
-["Feet", "Lightforge Boots", "Balnazzar", "Stratholme (Live)", 16725, ["Stratholme (Live)"]]], "Priest": [["Head", "Devout Crown", "Darkmaster Gandling", "Scholomance", 16693, ["Scholomance"]],
-["Shoulders", "Devout Mantle", "Solakar Flamewreath", "Upper Blackrock Spire", 16695, ["Upper Blackrock Spire"]],
-["Chest", "Devout Robe", "General Drakkisath", "Upper Blackrock Spire", 16690, ["Upper Blackrock Spire"]],
-["Wrists", "Devout Bracers", "Any trash mob (BoE)", "Stratholme (Live)", 16697, ["Stratholme (Live)"]],
-["Hands", "Devout Gloves", "Archivist Galford", "Stratholme (Live)", 16692, ["Stratholme (Live)"]],
-["Waist", "Devout Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16696, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Legs", "Devout Skirt", "Baron Rivendare", "Stratholme (Undead)", 16694, ["Stratholme (Undead)"]],
-["Feet", "Devout Sandals", "Maleki the Pallid", "Stratholme (Undead)", 16691, ["Stratholme (Undead)"]]], "Rogue": [["Head", "Shadowcraft Cap", "Darkmaster Gandling", "Scholomance", 16707, ["Scholomance"]],
-["Shoulders", "Shadowcraft Spaulders", "Cannon Master Willey", "Stratholme (Live)", 16708, ["Stratholme (Live)"]],
-["Chest", "Shadowcraft Tunic", "General Drakkisath", "Upper Blackrock Spire", 16721, ["Upper Blackrock Spire"]],
-["Wrists", "Shadowcraft Bracers", "Any trash mob (BoE)", "Scholomance", 16710, ["Scholomance"]],
-["Hands", "Shadowcraft Gloves", "Shadow Hunter Vosh'gajin", "Lower Blackrock Spire", 16712, ["Lower Blackrock Spire"]],
-["Waist", "Shadowcraft Belt", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16713, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Legs", "Shadowcraft Pants", "Baron Rivendare", "Stratholme (Undead)", 16709, ["Stratholme (Undead)"]],
-["Feet", "Shadowcraft Boots", "Rattlegore", "Scholomance", 16711, ["Scholomance"]]], "Shaman": [["Head", "Coif of Elements", "Darkmaster Gandling", "Scholomance", 16667, ["Scholomance"]],
-["Shoulders", "Pauldrons of Elements", "Gyth", "Upper Blackrock Spire", 16669, ["Upper Blackrock Spire"]],
-["Chest", "Vest of Elements", "General Drakkisath", "Upper Blackrock Spire", 16666, ["Upper Blackrock Spire"]],
-["Wrists", "Bindings of Elements", "Any trash mob (BoE)", "Stratholme (both sides)", 16671, ["Stratholme (Live)", "Stratholme (Undead)"]],
-["Hands", "Gauntlets of Elements", "Pyroguard Emberseer", "Upper Blackrock Spire", 16672, ["Upper Blackrock Spire"]],
-["Waist", "Cord of Elements", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16673, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Legs", "Kilt of Elements", "Baron Rivendare", "Stratholme (Undead)", 16668, ["Stratholme (Undead)"]],
-["Feet", "Boots of Elements", "Highlord Omokk", "Lower Blackrock Spire", 16670, ["Lower Blackrock Spire"]]], "Warlock": [["Head", "Dreadmist Mask", "Darkmaster Gandling", "Scholomance", 16698, ["Scholomance"]],
-["Shoulders", "Dreadmist Mantle", "Jandice Barov", "Scholomance", 16701, ["Scholomance"]],
-["Chest", "Dreadmist Robe", "General Drakkisath", "Upper Blackrock Spire", 16700, ["Upper Blackrock Spire"]],
-["Wrists", "Dreadmist Bracers", "Any trash mob (BoE)", "Blackrock Spire (Lower and Upper)", 16703, ["Lower Blackrock Spire", "Upper Blackrock Spire"]],
-["Hands", "Dreadmist Wraps", "Any trash mob (BoE)", "Scholomance", 16705, ["Scholomance"]],
-["Waist", "Dreadmist Belt", "Any trash mob (BoE)", "Scholomance, Stratholme (both sides)", 16702, ["Scholomance", "Stratholme (Live)", "Stratholme (Undead)"]],
-["Legs", "Dreadmist Leggings", "Baron Rivendare", "Stratholme (Undead)", 16699, ["Stratholme (Undead)"]],
-["Feet", "Dreadmist Sandals", "Baroness Anastari", "Stratholme (Undead)", 16704, ["Stratholme (Undead)"]]], "Warrior": [["Head", "Helm of Valor", "Darkmaster Gandling", "Scholomance", 16731, ["Scholomance"]],
-["Shoulders", "Spaulders of Valor", "Warchief Rend Blackhand", "Upper Blackrock Spire", 16733, ["Upper Blackrock Spire"]],
-["Chest", "Breastplate of Valor", "General Drakkisath", "Upper Blackrock Spire", 16730, ["Upper Blackrock Spire"]],
-["Wrists", "Bracers of Valor", "Any trash mob (BoE)", "Lower Blackrock Spire", 16735, ["Lower Blackrock Spire"]],
-["Hands", "Gauntlets of Valor", "Ramstein the Gorger", "Stratholme (Undead)", 16737, ["Stratholme (Undead)"]],
-["Waist", "Belt of Valor", "Any trash mob (BoE)", "Lower Blackrock Spire, Stratholme (both sides)", 16736, ["Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire"]],
-["Legs", "Legplates of Valor", "Baron Rivendare", "Stratholme (Undead)", 16732, ["Stratholme (Undead)"]],
-["Feet", "Boots of Valor", "Kirtonos the Herald", "Scholomance", 16734, ["Scholomance"]]]};
-// Tier 0.5: [item, Wowhead id] per class, in the same slot order as above, and the slots each part of the quests gives.
-const U={"Druid": [["Feralheart Cowl", 22109], ["Feralheart Spaulders", 22112], ["Feralheart Vest", 22113], ["Feralheart Bracers", 22108], ["Feralheart Gloves", 22110], ["Feralheart Belt", 22106], ["Feralheart Kilt", 22111], ["Feralheart Boots", 22107]],
-"Hunter": [["Beastmaster's Cap", 22013], ["Beastmaster's Mantle", 22016], ["Beastmaster's Tunic", 22060], ["Beastmaster's Bindings", 22011], ["Beastmaster's Gloves", 22015], ["Beastmaster's Belt", 22010], ["Beastmaster's Pants", 22017], ["Beastmaster's Boots", 22061]],
-"Mage": [["Sorcerer's Crown", 22065], ["Sorcerer's Mantle", 22068], ["Sorcerer's Robes", 22069], ["Sorcerer's Bindings", 22063], ["Sorcerer's Gloves", 22066], ["Sorcerer's Belt", 22062], ["Sorcerer's Leggings", 22067], ["Sorcerer's Boots", 22064]],
-"Paladin": [["Soulforge Helm", 22091], ["Soulforge Spaulders", 22093], ["Soulforge Breastplate", 22089], ["Soulforge Bracers", 22088], ["Soulforge Gauntlets", 22090], ["Soulforge Belt", 22086], ["Soulforge Legplates", 22092], ["Soulforge Boots", 22087]],
-"Priest": [["Virtuous Crown", 22080], ["Virtuous Mantle", 22082], ["Virtuous Robe", 22083], ["Virtuous Bracers", 22079], ["Virtuous Gloves", 22081], ["Virtuous Belt", 22078], ["Virtuous Skirt", 22085], ["Virtuous Sandals", 22084]],
-"Rogue": [["Darkmantle Cap", 22005], ["Darkmantle Spaulders", 22008], ["Darkmantle Tunic", 22009], ["Darkmantle Bracers", 22004], ["Darkmantle Gloves", 22006], ["Darkmantle Belt", 22002], ["Darkmantle Pants", 22007], ["Darkmantle Boots", 22003]],
-"Shaman": [["Coif of The Five Thunders", 22097], ["Pauldrons of The Five Thunders", 22101], ["Vest of The Five Thunders", 22102], ["Bindings of The Five Thunders", 22095], ["Gauntlets of The Five Thunders", 22099], ["Cord of The Five Thunders", 22098], ["Kilt of The Five Thunders", 22100], ["Boots of The Five Thunders", 22096]],
-"Warlock": [["Deathmist Mask", 22074], ["Deathmist Mantle", 22073], ["Deathmist Robe", 22075], ["Deathmist Bracers", 22071], ["Deathmist Wraps", 22077], ["Deathmist Belt", 22070], ["Deathmist Leggings", 22072], ["Deathmist Sandals", 22076]],
-"Warrior": [["Helm of Heroism", 21999], ["Spaulders of Heroism", 22001], ["Breastplate of Heroism", 21997], ["Bracers of Heroism", 21996], ["Gauntlets of Heroism", 21998], ["Belt of Heroism", 21994], ["Legplates of Heroism", 22000], ["Boots of Heroism", 21995]]};
-const PARTS=[["Wrists"], ["Hands", "Waist"], ["Shoulders", "Legs", "Feet"], ["Head", "Chest"]];
-const DUNGEONS=["Scholomance", "Stratholme (Live)", "Stratholme (Undead)", "Lower Blackrock Spire", "Upper Blackrock Spire"],TRASH='Any trash mob (BoE)';
-const event=e=>{
-  const li=el('li'),when=el('span',new Date(e.starts*1000).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
-  const spots=e.roles.map(([r,n,max])=>`${r} ${n}/${max}`).join(', ')+(e.waitlist?`, ${e.waitlist} on the waitlist`:'')+(e.closed?'. Sign-ups are closed.':'');
-  li.append(el('b',e.place),when,el('span',spots));return li;
+// Names of the guild's ranks, highest first. Blizzard only gives their numbers, so add the names here,
+// when they change in the game. Ranks without a name show as "Rank 2" and so on.
+const RANKS=['Warmaster','First Captain','Captain','Sentinel','Knight'];
+const rank=m=>m.rank==null?'Unknown':RANKS[m.rank]||`Rank ${m.rank+1}`;
+const text=(a,b)=>a.localeCompare(b);
+// [title, what the cell says, how to sort]. m.gear is what the bot tracks, if it tracks this character.
+const score=m=>!m.gear?-2:unknown(m.gear)?-1:m.gear.have*10+upgraded(m.gear).length;
+const COLUMNS=[
+  ['Name',m=>m.name,(a,b)=>text(a.name,b.name)],
+  ['Rank',rank,(a,b)=>(a.rank??99)-(b.rank??99)],
+  ['Level',m=>m.level||'',(a,b)=>b.level-a.level],
+  ['Class',m=>m.cls,(a,b)=>text(a.cls,b.cls)],
+  ['Race',m=>m.race||'Unknown',(a,b)=>!a.race-!b.race||text(a.race||'',b.race||'')],
+  ['Tier 0',null,(a,b)=>score(b)-score(a)]];
+const progress=c=>{
+  const box=el('div');
+  if(!c||unknown(c)){box.append(el('small',c?'No gear info':'Not tracked'));return box}
+  box.append(el('small',`${c.have} of 8`),bar(c.have,8));
+  if(upgraded(c).length)box.append(el('small',`Tier 0.5: ${upgraded(c).length}`));
+  return box;
 };
-const upgraded=c=>c.upgraded||[]; // missing until the bot has been updated
-const unknown=c=>!c.claimed&&!c.have;
-// One character in the list. Picking it shows the details below the list.
-const member=(c,pick)=>{
-  const row=el('button',null,'row'),n=el('span'),p=el('span');
-  row.type='button';row.setAttribute('aria-expanded','false');row.setAttribute('aria-controls','one');
-  n.append(el('b',c.name),el('small',about(c)));
-  p.append(el('small',unknown(c)?'No gear info':`${c.have} of 8`));
-  if(!unknown(c))p.append(bar(c.have,8));
-  if(upgraded(c).length)p.append(el('small',`Tier 0.5: ${upgraded(c).length}`));
-  row.append(face(c),n,p);row.onclick=()=>pick(c);return row;
+// One member. Picking one the bot tracks opens the details in a row below it.
+const line=(m,pick)=>{
+  const tr=el('tr'),name=el('th'),box=el('div'),n=el('div'),gear=el('td');
+  const who=el(m.gear?'button':'b',m.name);
+  name.scope='row';n.append(who,el('small',[about(m),m.race].filter(Boolean).join(', ')));
+  box.append(face(m),n);name.append(box);gear.append(progress(m.gear));
+  tr.append(name,...COLUMNS.slice(1,-1).map(c=>el('td',c[1](m))),gear);
+  if(m.gear){who.type='button';who.setAttribute('aria-expanded','false');tr.className='can';tr.onclick=()=>pick(m)}
+  return tr;
 };
 // The full-body picture, or the small one, or a letter while Blizzard has neither.
 const picture=c=>{
@@ -176,72 +107,48 @@ const details=(c,close)=>{
   right.append(head,body);
   return [picture(c),right];
 };
-const dungeon=({name,boss,trash,sources})=>{
-  const d=el('details'),s=el('summary'),n=el('div');
-  n.append(el('b',name),el('small',`${boss} boss ${boss===1?'drop':'drops'} needed, ${trash} from trash`));
-  s.append(n);d.append(s);
-  const ul=el('ul');
-  for(const [source,items] of sources){
-    const li=el('li');li.append(el('h3',source));
-    for(const {item,id,who} of items.values()){
-      const row=el('div'),a=el('a',item);a.href=W+id;row.append(a,': ');
-      who.forEach((c,k)=>row.append(k?', ':'',el(unknown(c)?'i':'span',c.name)));
-      li.append(row);
-    }
-    ul.append(li);
-  }
-  d.append(sources.length?ul:el('p','Nobody needs anything here.'));
-  return d;
-};
-// Same order as "Run next" in Discord: most boss drops needed first, then trash drops.
-const needs=all=>DUNGEONS.map(name=>{
-  const sources=new Map();let boss=0,trash=0;
-  for(const c of all)for(const [slot,item,source,,id,places] of S[c.cls]){
-    if(!c.missing.includes(slot)||!places.includes(name))continue;
-    source===TRASH?trash++:boss++;
-    if(!sources.has(source))sources.set(source,new Map());
-    const items=sources.get(source);
-    if(!items.has(id))items.set(id,{item,id,who:[]});
-    items.get(id).who.push(c);
-  }
-  const size=([,items])=>[...items.values()].reduce((n,x)=>n+x.who.length,0);
-  return {name,boss,trash,sources:[...sources].sort((a,b)=>(a[0]===TRASH)-(b[0]===TRASH)||size(b)-size(a))};
-}).sort((a,b)=>b.boss-a.boss||b.trash-a.trash);
-const fail=()=>{
-  $('runnote').textContent="This list can't be loaded right now.";
-  $('evnote').textContent="Events can't be loaded right now. Check #signups in Discord.";
-  $('folknote').textContent="The roster can't be loaded right now. Try again in a few minutes.";
-};
 const load=async()=>{
-  const {guild,characters,events}=await get('/guild.json');
+  const [{guild,members},{characters}]=await Promise.all([get('/members.json'),get('/guild.json')]);
   if(guild)$('who').textContent=guild+' members';
-  $('evnote').textContent=events.length?'Sign up in #signups on Discord. Times are in your own time zone.':'Nothing is scheduled right now.';
-  $('ev').replaceChildren(...events.map(event));
-  // Characters with known gear first, then by name.
-  const all=characters.filter(c=>S[c.cls]).sort((a,b)=>unknown(a)-unknown(b)||a.name.localeCompare(b.name));
-  $('runs').replaceChildren(...(all.length?needs(all).map(dungeon):[]));
-  $('runnote').textContent=!all.length?'No characters yet.':'Tier 0 dungeons, with the most needed boss drops first.'+(all.some(unknown)?" Names in gray haven't been claimed in Discord, so their gear isn't known and they may already have the piece.":'');
+  const gear=new Map(characters.filter(c=>S[c.cls]).map(c=>[c.name,c]));
+  for(const m of members){m.gear=gear.get(m.name);gear.delete(m.name)}
+  members.push(...[...gear.values()].map(c=>({...c,gear:c}))); // added in Discord, but not on Blizzard's list
   $('cls').append(...CLASSES.map(c=>el('option',c)));
-  let open=null;
-  const mark=on=>open&&rows.get(open).setAttribute('aria-expanded',on);
-  const close=()=>{const row=rows.get(open);mark(false);open=null;$('one').hidden=true;(row.isConnected?row:$('q')).focus()};
-  const pick=c=>{
-    if(c===open)return close();
-    mark(false);open=c;mark(true);
-    $('one').replaceChildren(...details(c,close));$('one').hidden=false;
-    $('one').querySelector('h3').focus({preventScroll:true});
-    $('one').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  let by=1,open=null;
+  const more=el('tr',null,'more'),cell=el('td'),one=el('section',null,'one');
+  cell.colSpan=COLUMNS.length;one.setAttribute('aria-label','Character');cell.append(one);more.append(cell);
+  const button=m=>lines.get(m).querySelector('button');
+  const mark=on=>open&&(button(open).setAttribute('aria-expanded',on),lines.get(open).classList.toggle('open',on));
+  const close=()=>{const m=open;mark(false);open=null;more.remove();button(m).focus()};
+  const pick=m=>{
+    if(m===open)return close();
+    mark(false);open=m;mark(true);
+    one.replaceChildren(...details({...m,...m.gear,level:m.level||m.gear.level},close));lines.get(m).after(more);
+    one.querySelector('h3').focus({preventScroll:true});
+    lines.get(m).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   };
-  const rows=new Map(all.map(c=>[c,member(c,pick)])); // kept, so the picked one stays marked while searching
+  const lines=new Map(members.map(m=>[m,line(m,pick)]));
+  const heads=COLUMNS.map(([title],i)=>{
+    const th=el('th'),b=el('button',title);
+    th.scope='col';b.type='button';b.onclick=()=>{by=i;draw()};th.append(b);return th;
+  });
   const draw=()=>{
     const q=$('q').value.trim().toLowerCase(),c=$('cls').value;
-    const hit=all.filter(m=>m.name.toLowerCase().includes(q)&&(!c||m.cls===c));
-    columns($('folk'),hit.map(c=>rows.get(c)));
-    $('folknote').textContent=!all.length?'No characters yet.':hit.length?'Pick a character to see the Tier 0 and Tier 0.5 pieces they have and still need.':'No characters match.';
+    const hit=members.filter(m=>m.name.toLowerCase().includes(q)&&(!c||m.cls===c))
+      .sort((a,b)=>COLUMNS[by][2](a,b)||COLUMNS[1][2](a,b)||COLUMNS[2][2](a,b)||text(a.name,b.name));
+    heads.forEach((th,i)=>i===by?th.setAttribute('aria-sort',i===2||i===5?'descending':'ascending'):th.removeAttribute('aria-sort'));
+    $('sort').value=by;
+    if(open&&!hit.includes(open)){mark(false);open=null}
+    $('all').tBodies[0].replaceChildren(...hit.flatMap(m=>m===open?[lines.get(m),more]:[lines.get(m)]));
+    $('all').hidden=!hit.length;
+    $('note').textContent=!members.length?'No members yet.':!hit.length?'No members match.':`${hit.length} ${hit.length===1?'member':'members'}. Pick one to see the Tier 0 and Tier 0.5 pieces they have and still need. Characters marked "Not tracked" aren't in the Discord tracker.`;
   };
-  $('find').hidden=!all.length;$('q').oninput=$('cls').onchange=draw;draw();
+  $('all').tHead.rows[0].append(...heads);
+  $('sort').append(...COLUMNS.map(([title],i)=>{const o=el('option',title);o.value=i;return o}));
+  $('sort').onchange=()=>{by=+$('sort').value;draw()};
+  $('find').hidden=!members.length;$('q').oninput=$('cls').onchange=draw;draw();
 };
-load().catch(fail);
+load().catch(()=>{$('note').textContent="The members can't be loaded right now. Try again in a few minutes."});
 }
 </script>
 </body>

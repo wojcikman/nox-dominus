@@ -2,78 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base target="_blank"><!-- every link opens in a new tab -->
-<title>Members | Nox Dominus</title>
-<meta name="description" content="Everyone in the guild, with their rank, level, class and race.">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=4">
+<title>Nox Dominus</title>
+<!-- The members are on the front page now. This keeps old links working. -->
+<meta http-equiv="refresh" content="0; url=./">
+<link rel="canonical" href="./">
 </head>
-<body>
-<nav aria-label="Pages"><ul><li><a href="./" target="_self">Guild</a></li><li><a href="members.html" target="_self" aria-current="page">Members</a></li><li><a href="professions.html" target="_self">Professions</a></li><li><a href="news.html" target="_self">News</a></li><li><a href="achievements.html" target="_self">Achievements</a></li></ul></nav>
-<header class="small">
-<svg viewBox="0 365 1400 395" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560Q160 450 300 520T620 500 900 520 1180 450 1400 530V760H0z" fill="#432673"/>
-<g fill="#2b174f"><path d="M0 650Q230 540 470 620T900 620 1400 600V760H0z"/></g>
-<path d="M0 710Q300 630 620 700T1400 680V760H0z" fill="#1b1230"/></svg>
-<img src="emblem.png" width="680" height="752" alt="Nox Dominus emblem: a crescent moon ringed by stars">
-<h1>Nox Dominus</h1>
-</header>
-<main>
-<section class="band" id="guild"><div class="in">
-<h2 id="who">Guild members</h2>
-<p id="note">Loading guild members…</p>
-<div class="find" id="find" hidden><label>Find a member<input id="q" type="search" autocomplete="off"></label><label>Class<select id="cls"><option value="">All classes</option></select></label></div>
-<table class="all" id="all" hidden><thead><tr></tr></thead><tbody></tbody></table>
-</div></section>
-</main>
-<footer><p>Character data from Blizzard. Fan-made, and not affiliated with Blizzard Entertainment or Discord.</p></footer>
-<script src="site.js?v=3"></script>
-<script>
-{
-// Names of the guild's ranks, highest first. Blizzard only gives their numbers, so add the names here,
-// when they change in the game. Ranks without a name show as "Rank 2" and so on.
-const RANKS=['Warmaster','First Captain','Captain','Sentinel','Knight'];
-const rank=m=>m.rank==null?'Unknown':RANKS[m.rank]||`Rank ${m.rank+1}`;
-const text=(a,b)=>a.localeCompare(b);
-// [title, what the cell says, how to sort]
-const COLUMNS=[
-  ['Name',m=>m.name,(a,b)=>text(a.name,b.name)],
-  ['Rank',rank,(a,b)=>(a.rank??99)-(b.rank??99)],
-  ['Level',m=>m.level||'',(a,b)=>b.level-a.level],
-  ['Class',m=>m.cls,(a,b)=>text(a.cls,b.cls)],
-  ['Race',m=>m.race||'Unknown',(a,b)=>!a.race-!b.race||text(a.race||'',b.race||'')]];
-const line=m=>{
-  const tr=el('tr'),name=el('th'),box=el('div');
-  name.scope='row';box.append(face(m),el('b',m.name));name.append(box);
-  tr.append(name,...COLUMNS.slice(1).map(c=>el('td',c[1](m))));return tr;
-};
-const load=async()=>{
-  const {guild,members}=await get('/members.json');
-  if(guild)$('who').textContent=guild+' members';
-  $('cls').append(...CLASSES.map(c=>el('option',c)));
-  const lines=new Map(members.map(m=>[m,line(m)]));
-  let by=1;
-  const heads=COLUMNS.map(([title],i)=>{
-    const th=el('th'),b=el('button',title);
-    th.scope='col';b.type='button';b.onclick=()=>{by=i;draw()};th.append(b);return th;
-  });
-  const draw=()=>{
-    const q=$('q').value.trim().toLowerCase(),c=$('cls').value;
-    const hit=members.filter(m=>m.name.toLowerCase().includes(q)&&(!c||m.cls===c))
-      .sort((a,b)=>COLUMNS[by][2](a,b)||COLUMNS[1][2](a,b)||COLUMNS[2][2](a,b)||text(a.name,b.name));
-    heads.forEach((th,i)=>i===by?th.setAttribute('aria-sort',i===2?'descending':'ascending'):th.removeAttribute('aria-sort'));
-    $('all').tBodies[0].replaceChildren(...hit.map(m=>lines.get(m)));
-    $('all').hidden=!hit.length;
-    $('note').textContent=!members.length?'No members yet.':!hit.length?'No members match.':`${hit.length} ${hit.length===1?'member':'members'}. Pick a heading to sort.`;
-  };
-  $('all').tHead.rows[0].append(...heads);
-  $('find').hidden=!members.length;$('q').oninput=$('cls').onchange=draw;draw();
-};
-load().catch(()=>{$('note').textContent="The members can't be loaded right now. Try again in a few minutes."});
-}
-</script>
-</body>
+<body><p><a href="./">The members are on the front page.</a></p></body>
 </html>
