@@ -34,8 +34,8 @@
 <script>
 {
 // Names of the guild's ranks, highest first. Blizzard only gives their numbers, so add the names here,
-// like ['Guild Master','Officer']. Ranks without a name show as "Rank 2" and so on.
-const RANKS=['Guild Master'];
+// when they change in the game. Ranks without a name show as "Rank 2" and so on.
+const RANKS=['Warmaster','First Captain','Captain','Sentinel','Knight'];
 const rank=m=>m.rank==null?'Unknown':RANKS[m.rank]||`Rank ${m.rank+1}`;
 const text=(a,b)=>a.localeCompare(b);
 // [title, what the cell says, how to sort]
